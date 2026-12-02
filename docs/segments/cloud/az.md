@@ -6,7 +6,8 @@
 
 ## What
 
-Display the currently active [Azure][azure] subscription information.
+Display the currently active [Azure][azure] subscription information, read from the Azure CLI profile
+(`azureProfile.json` in `$AZURE_CONFIG_DIR`, `~/.azure` or `~/.Azure`).
 
 ## Sample Configuration
 
@@ -20,18 +21,7 @@ az:
   foreground: "#000000"
   background: "#9ec3f0"
   template: "  {{ .EnvironmentName }}"
-  options:
-    source: "pwsh"
 ```
-
-## Options
-
-- `source`
-  - Type: `string`
-  - Default: `cli&#124;pwsh`
-  - Description: sources to get subscription information from. Can be any of the following values, joined by `&#124;` to
-    loop multiple sources for context. `cli`: fetch the information from the CLI config; `pwsh`: fetch the information
-    from the PowerShell Module config
 
 ## Template
 
@@ -75,6 +65,6 @@ az:
   - Description: user type
 - `.Origin`
   - Type: `string`
-  - Description: where we received the information from, can be `CLI` or `PWSH`
+  - Description: where we received the information from, always `CLI`
 
 [azure]: https://azure.microsoft.com

@@ -61,7 +61,6 @@ type LayoutConfig struct {
 	Async                   bool                   `yaml:"async,omitempty"`
 	ShellIntegration        bool                   `yaml:"shell_integration,omitempty"`
 	CursorPadding           bool                   `yaml:"cursor_padding,omitempty"`
-	PatchPwshBleed          bool                   `yaml:"patch_pwsh_bleed,omitempty"`
 	EnableCursorPositioning bool                   `yaml:"enable_cursor_positioning,omitempty"`
 	// Console marks a config written for a text console: separator aliases
 	// compile to ASCII rather than Nerd Font glyphs, and a separator on a
@@ -109,7 +108,6 @@ type layoutRawConfig struct {
 	RenderTimeout           int                    `yaml:"render_timeout"`
 	Async                   bool                   `yaml:"async"`
 	ShellIntegration        bool                   `yaml:"shell_integration"`
-	PatchPwshBleed          bool                   `yaml:"patch_pwsh_bleed"`
 	EnableCursorPositioning bool                   `yaml:"enable_cursor_positioning"`
 }
 
@@ -142,6 +140,7 @@ var removedLayoutTopLevelKeys = map[string]string{
 	"secondary_prompt":  "use secondary",
 	"transient_prompt":  "use transient",
 	"transient_rprompt": "use rtransient",
+	"patch_pwsh_bleed":  "",
 }
 
 func LoadLayout(configFile string) (*LayoutConfig, error) {
@@ -231,7 +230,6 @@ func ParseLayoutYAMLFrom(data []byte, configFile string) (*LayoutConfig, error) 
 		Async:                   raw.Async,
 		ShellIntegration:        raw.ShellIntegration,
 		CursorPadding:           cursorPadding,
-		PatchPwshBleed:          raw.PatchPwshBleed,
 		EnableCursorPositioning: raw.EnableCursorPositioning,
 		Segments:                make(map[string]*Segment),
 	}
@@ -370,7 +368,6 @@ func (cfg *LayoutConfig) ApplyMetadata(target *Config) {
 	target.Async = cfg.Async
 	target.ShellIntegration = cfg.ShellIntegration
 	target.CursorPadding = cfg.CursorPadding
-	target.PatchPwshBleed = cfg.PatchPwshBleed
 	target.EnableCursorPositioning = cfg.EnableCursorPositioning
 
 	if len(cfg.SecondaryPrompt) > 0 {

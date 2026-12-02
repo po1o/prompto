@@ -30,11 +30,6 @@ func TestDaemonScriptsWireRepaintAndModeDetection(t *testing.T) {
 			modeDetectionHook: "_prompto_on_bind_mode_change --on-variable fish_bind_mode",
 		},
 		{
-			name:              "pwsh",
-			script:            pwshInit,
-			modeDetectionHook: "-ViMode Command",
-		},
-		{
 			name:              "zsh",
 			script:            zshInit,
 			modeDetectionHook: "_prompto_zle-keymap-select",
@@ -71,11 +66,6 @@ func TestDaemonScriptsIncludePIDAndVimModeSupport(t *testing.T) {
 			name:            "fish",
 			script:          fishInit,
 			expectedPIDFlag: "--pid=$parent_pid",
-		},
-		{
-			name:            "pwsh",
-			script:          pwshInit,
-			expectedPIDFlag: "--pid=$PID",
 		},
 	}
 

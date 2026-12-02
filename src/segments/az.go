@@ -5,8 +5,6 @@ import (
 	"errors"
 	"path/filepath"
 	"strings"
-
-	"github.com/po1o/prompto/src/segments/options"
 )
 
 type Az struct {
@@ -15,16 +13,6 @@ type Az struct {
 	Origin string
 	AzureSubscription
 }
-
-const (
-	Source options.Option = "source"
-
-	Pwsh = "pwsh"
-	Cli  = "cli"
-	// this deprecated value is used to support the old behavior of first_match
-	FirstMatch = "cli|pwsh"
-	azureEnv   = "PROMPTO_AZURE_SUBSCRIPTION"
-)
 
 type AzureConfig struct {
 	InstallationID string               `json:"installationId"`
@@ -49,56 +37,12 @@ type AzureUser struct {
 	Type string `json:"type"`
 }
 
-type AzurePowerShellSubscription struct {
-	Name    string `json:"Name"`
-	Account struct {
-		Type string `json:"Type"`
-	} `json:"Account"`
-	Environment struct {
-		Name string `json:"Name"`
-	} `json:"Environment"`
-	Subscription struct {
-		ID                 string `json:"Id"`
-		Name               string `json:"Name"`
-		State              string `json:"State"`
-		ExtendedProperties struct {
-			Account string `json:"Account"`
-		} `json:"ExtendedProperties"`
-	} `json:"Subscription"`
-	Tenant struct {
-		ID   string `json:"Id"`
-		Name string `json:"Name"`
-	} `json:"Tenant"`
-}
-
 func (a *Az) Template() string {
 	return NameTemplate
 }
 
 func (a *Az) Enabled() bool {
-	source := a.options.String(Source, FirstMatch)
-
-	// migrate first_match
-	if source == "first_match" {
-		source = FirstMatch
-	}
-
-	sources := strings.SplitSeq(source, "|")
-
-	for source := range sources {
-		switch source {
-		case Pwsh:
-			if OK := a.getModuleSubscription(); OK {
-				return OK
-			}
-		case Cli:
-			if OK := a.getCLISubscription(); OK {
-				return OK
-			}
-		}
-	}
-
-	return false
+	return a.getCLISubscription()
 }
 
 func (a *Az) FileContentWithoutBom(file string) string {
@@ -128,34 +72,6 @@ func (a *Az) getCLISubscription() bool {
 		}
 	}
 	return false
-}
-
-func (a *Az) getModuleSubscription() bool {
-	envSubscription := a.env.Getenv(azureEnv)
-	if envSubscription == "" {
-		return false
-	}
-
-	var config AzurePowerShellSubscription
-	if err := json.Unmarshal([]byte(envSubscription), &config); err != nil {
-		return false
-	}
-
-	a.IsDefault = true
-	a.EnvironmentName = config.Environment.Name
-	a.TenantID = config.Tenant.ID
-	a.ID = config.Subscription.ID
-	a.Name = config.Subscription.Name
-	a.State = config.Subscription.State
-	a.User = &AzureUser{
-		Name: config.Subscription.ExtendedProperties.Account,
-		Type: config.Account.Type,
-	}
-	a.TenantDisplayName = config.Tenant.Name
-
-	a.Origin = "PWSH"
-
-	return true
 }
 
 func (a *Az) findConfig(fileName string) (string, error) {

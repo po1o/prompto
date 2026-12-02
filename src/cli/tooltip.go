@@ -46,7 +46,6 @@ var tooltipCmd = &cobra.Command{
 			Command:       tooltipCommand,
 			ConfigPath:    configFlag,
 			PWD:           pwd,
-			PSWD:          pswd,
 			ErrorCode:     status,
 			PipeStatus:    pipestatus,
 			ExecutionTime: timing,
@@ -86,7 +85,6 @@ var tooltipCmd = &cobra.Command{
 
 func init() {
 	tooltipCmd.Flags().StringVar(&pwd, "pwd", "", "current working directory")
-	tooltipCmd.Flags().StringVar(&pswd, "pswd", "", "current working directory (according to pwsh)")
 	tooltipCmd.Flags().StringVar(&shellName, "shell", "", "the shell to render for")
 	tooltipCmd.Flags().StringVar(&shellVersion, "shell-version", "", "the shell version")
 	tooltipCmd.Flags().IntVar(&status, "status", 0, "last known status code")

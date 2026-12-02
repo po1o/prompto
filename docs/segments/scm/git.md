@@ -84,11 +84,6 @@ following options to `true` to enable fetching additional information (and popul
   - Description: a key, value map allowing to override how individual status items are displayed. For example,
     `"status_formats": { "Added": "Added: %d" }` will display the added count as `Added: 1` instead of `+1`. See the
     [Status](#status) section for available overrides.
-- `source`
-  - Type: `string`
-  - Default: `cli`
-  - Description: `cli`: fetch the information using the git CLI; `pwsh`: fetch the information from the
-    [posh-git][poshgit] PowerShell Module
 - `mapped_branches`
   - Type: `object`
   - Description: custom glyph/text for specific branches. You can use `*` at the end as a wildcard character for
@@ -405,33 +400,11 @@ As these are arrays of strings, you can join them using the `join` function:
   - Type: `string`
   - Description: the branch we're rebasing onto
 
-## posh-git
-
-If you want to display the default [posh-git][poshgit] output, **do not** use this segment but add the following snippet
-after initializing `prompto` in your `$PROFILE`:
-
-```powershell
-function Set-PoshGitStatus {
-    $global:GitStatus = Get-GitStatus
-    $env:PROMPTO_GIT_STRING = Write-GitStatus -Status $global:GitStatus
-}
-New-Alias -Name 'Set-PoshContext' -Value 'Set-PoshGitStatus' -Scope Global -Force
-```
-
-You can then use the `PROMPTO_GIT_STRING` environment variable in a [text segment][text]:
-
-```yaml
-type: "text"
-template: "{{ if .Env.PROMPTO_GIT_STRING }} {{ .Env.PROMPTO_GIT_STRING }} {{ end }}"
-```
-
 [git]: https://git-scm.com/
-[poshgit]: https://github.com/dahlbyk/posh-git
 [templates]: ../../configuration/templates.md
 [hyperlinks]: ../../configuration/templates.md#custom-helper-functions
 [untracked]: https://git-scm.com/docs/git-status#Documentation/git-status.txt---untracked-filesltmodegt
 [submodules]: https://git-scm.com/docs/git-status#Documentation/git-status.txt---ignore-submodulesltwhengt
 [kraken-ref]: https://www.gitkraken.com/invite/nQmDPR9D
-[text]: ../system/text.md
 [exclude_folders]: ../../configuration/segments.md#folder-filters
 [Jujutsu]: https://www.jj-vcs.dev/

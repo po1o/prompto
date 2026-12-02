@@ -167,7 +167,6 @@ type Git struct {
 	Merge         bool
 	CherryPick    bool
 	Revert        bool
-	poshgit       bool
 	Detached      bool
 	IsBare        bool
 	UpstreamGone  bool
@@ -195,11 +194,6 @@ func (g *Git) Enabled() bool {
 
 	if g.IsBare {
 		g.getBareRepoInfo()
-		return true
-	}
-
-	source := g.options.String(Source, Cli)
-	if source == Pwsh && g.hasPoshGitStatus() {
 		return true
 	}
 
@@ -304,7 +298,7 @@ func (g *Git) Commit() *Commit {
 }
 
 func (g *Git) StashCount() int {
-	if g.poshgit || g.stashCount != 0 {
+	if g.stashCount != 0 {
 		return g.stashCount
 	}
 

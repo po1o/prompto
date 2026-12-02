@@ -99,7 +99,6 @@ R {renamed_file => new_file}
 		env.On("HasParentFilePath", ".jj", false).Return(fileInfo, nil)
 		env.On("PathSeparator").Return("/")
 		env.On("Home").Return(poshHome)
-		env.On("Getenv", poshGitEnv).Return("")
 
 		jj := &Jujutsu{}
 		jj.Init(props, env)

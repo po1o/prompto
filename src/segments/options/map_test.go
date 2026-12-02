@@ -182,7 +182,6 @@ func TestTemplate(t *testing.T) {
 		ShellVersion: "1.0.0",
 		PromptCount:  1,
 		JobCount:     0,
-		PSWD:         "/home/test",
 		AbsolutePWD:  "/home/test",
 	})
 	env.On("Root").Return(false)

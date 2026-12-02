@@ -17,17 +17,8 @@ aws:
 az:
     background: p:background-color
     foreground: p:cloud-text-azure
-    options:
-        source: cli
     style: powerline
     template: ' <p:symbol-color></> {{ .Name }}'
-az.2:
-    background: p:background-color
-    foreground: p:cloud-text-azure
-    options:
-        source: pwsh
-    style: powerline
-    template: ' <p:symbol-color></> (PS) {{ .Name }}'
 console_title_template: '{{ if or .Root .Segments.Git.RepoName }}[ {{ if .Root }}Admin{{ end }}{{ if and .Root .Segments.Git.RepoName }}@{{ end }}{{ if .Segments.Git.RepoName }}{{ .Segments.Git.RepoName }}{{ end }} ]{{ end }} {{ .Folder }}'
 executiontime:
     background: p:background-color
@@ -124,7 +115,6 @@ prompt:
         - talosctl
         - aws
         - az
-        - az.2
         - gcp
         - firebase
         - git

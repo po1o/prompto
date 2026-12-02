@@ -14,7 +14,6 @@ type SimpleTemplate struct {
 	Var           maps.Simple[any]
 	PWD           string
 	Folder        string
-	PSWD          string
 	UserName      string
 	HostName      string
 	ShellVersion  string

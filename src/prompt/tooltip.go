@@ -6,8 +6,6 @@ import (
 
 	"github.com/po1o/prompto/src/cache"
 	"github.com/po1o/prompto/src/config"
-	"github.com/po1o/prompto/src/shell"
-	"github.com/po1o/prompto/src/terminal"
 )
 
 func (e *Engine) Tooltip(tip string) string {
@@ -47,26 +45,9 @@ func (e *Engine) Tooltip(tip string) string {
 		return ""
 	}
 
-	text, length = e.handleToolTipAction(text, length)
+	text, _ = e.handleToolTipAction(text, length)
 
-	switch e.Env.Shell() {
-	case shell.PWSH:
-		e.rprompt = text
-		e.currentLineLength = e.Env.Flags().Column
-
-		space, ok := e.canWriteRightBlock(length, true)
-		if !ok {
-			return ""
-		}
-
-		e.write(terminal.SaveCursorPosition())
-		e.write(strings.Repeat(" ", space))
-		e.write(text)
-		e.write(terminal.RestoreCursorPosition())
-		return e.string()
-	default:
-		return text
-	}
+	return text
 }
 
 func (e *Engine) handleToolTipAction(text string, length int) (string, int) {

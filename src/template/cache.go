@@ -50,7 +50,6 @@ func loadCache(vars maps.Simple[any], aliases *maps.Config) {
 	}
 
 	env.Flags().AbsolutePWD = Cache.AbsolutePWD
-	Cache.PSWD = env.Flags().PSWD
 
 	Cache.Folder = path.Base(pwd)
 	Cache.UserName = aliases.GetUserName(env.User())

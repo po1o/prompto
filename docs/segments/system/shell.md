@@ -6,7 +6,7 @@
 
 ## What
 
-Show the current shell name (zsh, PowerShell, bash, ...).
+Show the current shell name (zsh, bash, fish, ...).
 
 ## Sample Configuration
 
@@ -21,7 +21,7 @@ shell:
   background: "#0077c2"
   options:
     mapped_shell_names:
-      pwsh: "PS"
+      zsh: "Z"
 ```
 
 ## Options

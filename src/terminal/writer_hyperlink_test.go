@@ -16,7 +16,7 @@ func TestGenerateHyperlinkNoUrl(t *testing.T) {
 		Expected  string
 	}{
 		{Text: "sample text with no url", ShellName: shell.ZSH, Expected: "%{\x1b[47m%}%{\x1b[30m%}sample text with no url%{\x1b[0m%}"},
-		{Text: "sample text with no url", ShellName: shell.PWSH, Expected: "\x1b[47m\x1b[30msample text with no url\x1b[0m"},
+		{Text: "sample text with no url", ShellName: shell.GENERIC, Expected: "\x1b[47m\x1b[30msample text with no url\x1b[0m"},
 		{Text: "sample text with no url", ShellName: shell.BASH, Expected: "\\[\x1b[47m\\]\\[\x1b[30m\\]sample text with no url\\[\x1b[0m\\]"},
 		{Text: "sample text with no url [test]", ShellName: shell.BASH, Expected: "\\[\x1b[47m\\]\\[\x1b[30m\\]sample text with no url [test]\\[\x1b[0m\\]"},
 	}
@@ -45,7 +45,7 @@ func TestGenerateHyperlinkWithUrl(t *testing.T) {
 		},
 		{
 			Text:      "in <accent><b>pwsh </b></> ",
-			ShellName: shell.PWSH,
+			ShellName: shell.GENERIC,
 			Expected:  "\x1b[47m\x1b[30min \x1b[49m\x1b[1mpwsh \x1b[22m\x1b[47m \x1b[0m",
 		},
 		{
@@ -55,7 +55,7 @@ func TestGenerateHyperlinkWithUrl(t *testing.T) {
 		},
 		{
 			Text:      "<LINK>http://www.google.be<TEXT>google</TEXT></LINK>",
-			ShellName: shell.PWSH,
+			ShellName: shell.GENERIC,
 			Expected:  "\x1b[47m\x1b[30m\x1b]8;;http://www.google.be\x1b\\google\x1b]8;;\x1b\\\x1b[0m",
 		},
 		{
@@ -85,7 +85,7 @@ func TestGenerateHyperlinkWithUrl(t *testing.T) {
 		},
 		{
 			Text:      "<LINK>http://www.google.be<TEXT></TEXT></LINK>",
-			ShellName: shell.PWSH,
+			ShellName: shell.GENERIC,
 			Expected:  "\x1b[47m\x1b[30m\x1b]8;;http://www.google.be\x1b\\link\x1b]8;;\x1b\\\x1b[0m",
 		},
 		{
@@ -118,7 +118,7 @@ func TestGenerateFileLink(t *testing.T) {
 		{Text: `<LINK>file:C:/Windows<TEXT>Windows</TEXT></LINK>`, Expected: "\x1b[47m\x1b[30m\x1b]8;;file:C:/Windows\x1b\\Windows\x1b]8;;\x1b\\\x1b[0m"},
 	}
 	for _, tc := range cases {
-		Init(shell.PWSH)
+		Init(shell.GENERIC)
 		Colors = &color.Defaults{}
 
 		Write("white", "black", tc.Text)

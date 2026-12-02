@@ -77,7 +77,6 @@ type testAgnosterPathStyleCase struct {
 	CygpathError        error
 	GOOS                string
 	Shell               string
-	Pswd                string
 	Pwd                 string
 	PathSeparator       string
 	HomeIcon            string
@@ -103,13 +102,11 @@ func TestAgnosterPathStyles(t *testing.T) {
 		env.On("IsCygwin").Return(tc.Cygwin)
 		env.On("StackCount").Return(0)
 		env.On("IsWsl").Return(false)
-		args := &runtime.Flags{
-			PSWD: tc.Pswd,
-		}
+		args := &runtime.Flags{}
 		env.On("Flags").Return(args)
 
 		if tc.Shell == "" {
-			tc.Shell = shell.PWSH
+			tc.Shell = shell.GENERIC
 		}
 		env.On("Shell").Return(tc.Shell)
 
@@ -144,7 +141,6 @@ type testFullAndFolderPathCase struct {
 	HomePath               string
 	FolderSeparatorIcon    string
 	Pwd                    string
-	Pswd                   string
 	Expected               string
 	GOOS                   string
 	PathSeparator          string
@@ -165,9 +161,7 @@ func TestFullAndFolderPath(t *testing.T) {
 		env.On("GOOS").Return(tc.GOOS)
 		env.On("StackCount").Return(tc.StackCount)
 		env.On("IsWsl").Return(false)
-		args := &runtime.Flags{
-			PSWD: tc.Pswd,
-		}
+		args := &runtime.Flags{}
 		env.On("Flags").Return(args)
 		env.On("Shell").Return(shell.GENERIC)
 		if tc.Template == "" {
@@ -220,9 +214,7 @@ func TestFullPathCustomMappedLocations(t *testing.T) {
 		}
 
 		env.On("PathSeparator").Return(tc.PathSeparator)
-		args := &runtime.Flags{
-			PSWD: tc.Pwd,
-		}
+		args := &runtime.Flags{}
 
 		env.On("Flags").Return(args)
 		env.On("Shell").Return(shell.GENERIC)
@@ -266,11 +258,9 @@ func TestAgnosterPath(t *testing.T) {
 		env.On("PathSeparator").Return(tc.PathSeparator)
 		env.On("Pwd").Return(tc.PWD)
 		env.On("GOOS").Return(tc.GOOS)
-		args := &runtime.Flags{
-			PSWD: tc.PWD,
-		}
+		args := &runtime.Flags{}
 		env.On("Flags").Return(args)
-		env.On("Shell").Return(shell.PWSH)
+		env.On("Shell").Return(shell.GENERIC)
 
 		props := options.Map{
 			options.Style:        Agnoster,
@@ -307,11 +297,9 @@ func TestAgnosterLeftPath(t *testing.T) {
 		env.On("PathSeparator").Return(tc.PathSeparator)
 		env.On("Pwd").Return(tc.PWD)
 		env.On("GOOS").Return(tc.GOOS)
-		args := &runtime.Flags{
-			PSWD: tc.PWD,
-		}
+		args := &runtime.Flags{}
 		env.On("Flags").Return(args)
-		env.On("Shell").Return(shell.PWSH)
+		env.On("Shell").Return(shell.GENERIC)
 
 		props := options.Map{
 			options.Style:       AgnosterLeft,

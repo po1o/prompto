@@ -101,9 +101,9 @@ func TestTimeCurrentDateDisplayForBash(t *testing.T) {
 	assert.Equal(t, "\\D{%H:%M}", timeSegment.CurrentDate)
 }
 
-func TestTimeCurrentDateDisplayPlaceholderForFishAndPwsh(t *testing.T) {
+func TestTimeCurrentDateDisplayPlaceholderForFish(t *testing.T) {
 	lastDate := time.Date(2026, 3, 7, 15, 4, 5, 0, time.UTC)
-	shellsWithPlaceholder := []string{shell.FISH, shell.PWSH}
+	shellsWithPlaceholder := []string{shell.FISH}
 
 	for _, shellName := range shellsWithPlaceholder {
 		env := new(mock.Environment)

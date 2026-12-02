@@ -667,24 +667,7 @@
           },
           "then": {
             "title": "Azure Segment",
-            "description": "https://prompto.dev/docs/segments/cloud/az",
-            "properties": {
-              "options": {
-                "properties": {
-                  "source": {
-                    "type": "string",
-                    "title": "Source",
-                    "description": "https://prompto.dev/docs/segments/cloud/az#options",
-                    "default": "first_match",
-                    "enum": [
-                      "cli",
-                      "pwsh"
-                    ]
-                  }
-                },
-                "unevaluatedProperties": false
-              }
-            }
+            "description": "https://prompto.dev/docs/segments/cloud/az"
           }
         },
         {
@@ -4135,14 +4118,13 @@
                 "properties": {
                   "mapped_shell_names": {
                     "type": "object",
-                    "description": "Mapping of shell identifiers to the glyph/string used for that shell (e.g. bash, zsh, pwsh).",
+                    "description": "Mapping of shell identifiers to the glyph/string used for that shell (e.g. bash, zsh, fish).",
                     "additionalProperties": {
                       "type": "string"
                     },
                     "example": {
                       "bash": "󱆃",
                       "zsh": "",
-                      "pwsh": "",
                       "shell": "$"
                     }
                   }
@@ -5212,10 +5194,8 @@
       "default": ""
     },
     "patch_pwsh_bleed": {
-      "type": "boolean",
-      "title": "Patch PowerShell Color Bleed",
-      "description": "https://prompto.dev/docs/configuration/general#general-settings",
-      "default": false
+      "title": "Removed: no longer exists",
+      "not": {}
     },
     "console_title_template": {
       "type": "string",

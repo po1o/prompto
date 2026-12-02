@@ -36,7 +36,6 @@ func TestMercurialEnabledInWorkingDirectory(t *testing.T) {
 	env.On("HasParentFilePath", ".hg", false).Return(fileInfo, nil)
 	env.On("PathSeparator").Return("/")
 	env.On("Home").Return(poshHome)
-	env.On("Getenv", poshGitEnv).Return("")
 
 	hg := &Mercurial{}
 	hg.Init(options.Map{}, env)
@@ -147,7 +146,6 @@ A Added.File
 		env.On("HasParentFilePath", ".hg", false).Return(fileInfo, nil)
 		env.On("PathSeparator").Return("/")
 		env.On("Home").Return(poshHome)
-		env.On("Getenv", poshGitEnv).Return("")
 		env.MockHgCommand(fileInfo.Path, tc.LogOutput, "log", "-r", ".", "--template", hgLogTemplate)
 		env.MockHgCommand(fileInfo.Path, tc.StatusOutput, "status")
 

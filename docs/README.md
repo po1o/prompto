@@ -14,7 +14,7 @@ Use the Markdown files in this repository instead.
 ## Start Here
 
 - [Installation](./installation.md): install a binary or build from source.
-- [Shell initialization](./shell-init.md): enable `prompto` in `zsh`, `bash`, `fish`, or PowerShell.
+- [Shell initialization](./shell-init.md): enable `prompto` in `zsh`, `bash`, or `fish`.
 - [Fonts](./fonts.md): install and configure a Nerd Font.
 - [Themes](./themes.md): browse the bundled themes and copy one into your local config.
 - [Configuration](./configuration.md): understand the YAML model.

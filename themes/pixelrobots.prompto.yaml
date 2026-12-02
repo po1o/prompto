@@ -8,15 +8,6 @@ aws:
 az:
     background: '#008AD7'
     foreground: '#000000'
-    options:
-        source: cli
-    trailing_separator: ""
-    template: '  {{ .Name }} [ {{ .Origin }} ] '
-az.2:
-    background: '#012456'
-    foreground: '#FFFFFF'
-    options:
-        source: pwsh
     trailing_separator: ""
     template: '  {{ .Name }} [ {{ .Origin }} ] '
 console_title_template: '{{if .Root}}root :: {{end}}{{.Shell}} :: {{.Folder}}'
@@ -72,7 +63,6 @@ prompt:
         - text
         - kubectl
         - az
-        - az.2
         - aws
     - segments:
         - os

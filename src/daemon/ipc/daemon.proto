@@ -65,10 +65,13 @@ message PromptRequest {
 // Flags contains runtime flags passed to the prompt engine.
 // Mirrors runtime.Flags from the Go codebase.
 message Flags {
+  // 4 was pswd, the PowerShell working directory; PowerShell support is gone.
+  reserved 4;
+  reserved "pswd";
+
   string type = 1;                    // Prompt type (primary, secondary, etc.)
   string pipe_status = 2;             // Pipe status codes
   string config_path = 3;             // Config file path
-  string pswd = 4;                    // PowerShell working directory
   string shell = 5;                   // Shell name
   string shell_version = 6;           // Shell version
   string command = 30;                // Tooltip/auxiliary command context

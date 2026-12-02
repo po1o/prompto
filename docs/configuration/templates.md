@@ -31,7 +31,6 @@ If a segment and the global prompt data both define the same field name, the seg
 | `.Root` | whether the current user is root or admin |
 | `.PWD` | current working directory with `~` shortening |
 | `.AbsolutePWD` | current working directory without `~` shortening |
-| `.PSWD` | PowerShell working directory when it is not a normal filesystem path |
 | `.Folder` | current folder name |
 | `.Shell` | current shell name after `maps.shell_name` rewriting |
 | `.ShellVersion` | shell version |

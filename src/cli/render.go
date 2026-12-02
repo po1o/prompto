@@ -47,7 +47,6 @@ var renderOutputEscaper = strings.NewReplacer(
 
 var (
 	pwd           string
-	pswd          string
 	status        int
 	pipestatus    string
 	timing        float64
@@ -106,7 +105,6 @@ Output format (one per line):
 		flags := &runtime.Flags{
 			ConfigPath:    configFlag,
 			PWD:           pwd,
-			PSWD:          pswd,
 			ErrorCode:     status,
 			PipeStatus:    pipestatus,
 			ExecutionTime: timing,
@@ -134,7 +132,6 @@ Output format (one per line):
 
 func init() {
 	renderCmd.Flags().StringVar(&pwd, "pwd", "", "current working directory")
-	renderCmd.Flags().StringVar(&pswd, "pswd", "", "current working directory (according to pwsh)")
 	renderCmd.Flags().StringVar(&shellName, "shell", "", "the shell to render for")
 	renderCmd.Flags().StringVar(&shellVersion, "shell-version", "", "the shell version")
 	renderCmd.Flags().IntVar(&status, "status", 0, "last known status code")

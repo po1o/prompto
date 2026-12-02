@@ -7,8 +7,6 @@ The current `init` command supports:
 - `zsh`
 - `bash`
 - `fish`
-- `powershell`
-- `pwsh`
 
 Check what shell you are currently using:
 
@@ -85,49 +83,12 @@ Reload the shell:
 exec fish
 ```
 
-## PowerShell
-
-Open your profile:
-
-```powershell
-notepad $PROFILE
-```
-
-Create it first when necessary:
-
-```powershell
-New-Item -Path $PROFILE -Type File -Force
-```
-
-Add this near the end:
-
-```powershell
-prompto init --config ~/.config/prompto/config.yaml | Invoke-Expression
-```
-
-Reload the profile:
-
-```powershell
-. $PROFILE
-```
-
-### Execution policy fallback
-
-If local script execution is restricted, use `--eval`:
-
-```powershell
-prompto init --config ~/.config/prompto/config.yaml --eval | Invoke-Expression
-```
-
-`--eval` is slower because it emits the full script instead of reusing the cached generated file.
-
 ## Useful Flags
 
 - `--config <path>`: use a specific config file.
 - `--print`: print the init script instead of the wrapper command.
 - `--debug`: print init diagnostics and keep the generated script visible.
 - `--strict`: prefer a path that resolves through the executable name instead of the full path.
-- `--eval`: PowerShell-specific fallback for stricter execution environments.
 
 ## Verifying Initialization
 

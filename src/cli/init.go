@@ -52,7 +52,6 @@ See the documentation to initialize your shell: https://prompto.dev/docs/install
 	initCmd.Flags().BoolVarP(&printOutput, "print", "p", false, "print the init script")
 	initCmd.Flags().BoolVarP(&strict, "strict", "s", false, "run in strict mode")
 	initCmd.Flags().BoolVar(&debug, "debug", false, "enable/disable debug mode")
-	initCmd.Flags().BoolVar(&eval, "eval", false, "output the full init script for eval")
 
 	_ = initCmd.MarkPersistentFlagRequired("config")
 
@@ -88,7 +87,6 @@ func runInit(sh string) {
 		Strict:     strict,
 		Debug:      debug,
 		Init:       true,
-		Eval:       eval,
 		Plain:      plain,
 		Daemon:     true,
 	}

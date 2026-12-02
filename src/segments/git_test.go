@@ -56,7 +56,6 @@ func TestEnabledInWorkingDirectory(t *testing.T) {
 	env.On("HasParentFilePath", ".git", true).Return(fileInfo, nil)
 	env.On("PathSeparator").Return("/")
 	env.On("Home").Return(poshHome)
-	env.On("Getenv", poshGitEnv).Return("")
 	env.On("DirMatchesOneOf", testify_.Anything, testify_.Anything).Return(false)
 
 	g := &Git{}
@@ -876,7 +875,6 @@ func TestGitTemplateString(t *testing.T) {
 					},
 				},
 				stashCount: 3,
-				poshgit:    true,
 			},
 		},
 		{
@@ -1319,7 +1317,6 @@ func TestDisableWithJJDisabled(t *testing.T) {
 	env.On("HasParentFilePath", ".git", true).Return(fileInfo, nil)
 	env.On("PathSeparator").Return("/")
 	env.On("Home").Return(poshHome)
-	env.On("Getenv", poshGitEnv).Return("")
 	env.On("DirMatchesOneOf", testify_.Anything, testify_.Anything).Return(false)
 
 	g := &Git{}
@@ -1350,7 +1347,6 @@ func TestDisableWithJJNoJJDirectory(t *testing.T) {
 	env.On("HasParentFilePath", ".git", true).Return(fileInfo, nil)
 	env.On("PathSeparator").Return("/")
 	env.On("Home").Return(poshHome)
-	env.On("Getenv", poshGitEnv).Return("")
 	env.On("DirMatchesOneOf", testify_.Anything, testify_.Anything).Return(false)
 
 	g := &Git{}

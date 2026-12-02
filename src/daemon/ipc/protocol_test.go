@@ -12,7 +12,6 @@ func TestFlagsToProto(t *testing.T) {
 		Type:          "primary",
 		PipeStatus:    "0 0",
 		ConfigPath:    "/home/user/.poshthemes/config.json",
-		PSWD:          "~/projects",
 		Shell:         "zsh",
 		ShellVersion:  "5.9",
 		PWD:           "/home/user/projects",
@@ -44,7 +43,6 @@ func TestFlagsToProto(t *testing.T) {
 	assert.Equal(t, "primary", proto.Type)
 	assert.Equal(t, "0 0", proto.PipeStatus)
 	assert.Equal(t, "/home/user/.poshthemes/config.json", proto.ConfigPath)
-	assert.Equal(t, "~/projects", proto.Pswd)
 	assert.Equal(t, "zsh", proto.Shell)
 	assert.Equal(t, "5.9", proto.ShellVersion)
 	assert.Equal(t, "/home/user/projects", proto.Pwd)
@@ -76,7 +74,6 @@ func TestProtoToFlags(t *testing.T) {
 		Type:          "right",
 		PipeStatus:    "0 1 0",
 		ConfigPath:    "/config/theme.yaml",
-		Pswd:          "~/dev",
 		Shell:         "bash",
 		ShellVersion:  "5.1",
 		Pwd:           "/home/user/dev",
@@ -108,7 +105,6 @@ func TestProtoToFlags(t *testing.T) {
 	assert.Equal(t, "right", flags.Type)
 	assert.Equal(t, "0 1 0", flags.PipeStatus)
 	assert.Equal(t, "/config/theme.yaml", flags.ConfigPath)
-	assert.Equal(t, "~/dev", flags.PSWD)
 	assert.Equal(t, "bash", flags.Shell)
 	assert.Equal(t, "5.1", flags.ShellVersion)
 	assert.Equal(t, "/home/user/dev", flags.PWD)
@@ -141,7 +137,6 @@ func TestFlagsRoundTrip(t *testing.T) {
 		Type:          "transient",
 		PipeStatus:    "0",
 		ConfigPath:    "/path/to/config",
-		PSWD:          "~",
 		Shell:         "fish",
 		ShellVersion:  "3.6.0",
 		PWD:           "/home/user",
@@ -174,7 +169,6 @@ func TestFlagsRoundTrip(t *testing.T) {
 	assert.Equal(t, original.Type, roundTrip.Type)
 	assert.Equal(t, original.PipeStatus, roundTrip.PipeStatus)
 	assert.Equal(t, original.ConfigPath, roundTrip.ConfigPath)
-	assert.Equal(t, original.PSWD, roundTrip.PSWD)
 	assert.Equal(t, original.Shell, roundTrip.Shell)
 	assert.Equal(t, original.ShellVersion, roundTrip.ShellVersion)
 	assert.Equal(t, original.PWD, roundTrip.PWD)
