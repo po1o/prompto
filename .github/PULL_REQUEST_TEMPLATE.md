@@ -12,7 +12,7 @@
 Tips:
 
 If you're not comfortable with working with Git,
-we're working on a guide (https://prompto.dev/docs/contributing/git) to help you out.
+we're working on a guide (https://github.com/po1o/prompto/blob/main/CONTRIBUTING.md) to help you out.
 Prompto advises GitKraken (https://www.gitkraken.com/invite/nQmDPR9D)
 as your preferred cross platform Git GUI power tool.
 

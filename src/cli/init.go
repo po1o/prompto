@@ -36,7 +36,7 @@ func createInitCmd() *cobra.Command {
 
 When no shell is provided, prompto tries to detect the current shell automatically.
 
-See the documentation to initialize your shell: https://prompto.dev/docs/installation/prompt.`,
+See the documentation to initialize your shell: https://github.com/po1o/prompto/blob/main/docs/shell-init.md.`,
 		ValidArgs: supportedShells,
 		Args:      NoArgsOrOneValidArg,
 		Run: func(cmd *cobra.Command, args []string) {

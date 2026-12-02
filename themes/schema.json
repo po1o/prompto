@@ -3,7 +3,7 @@
   "$id": "https://raw.githubusercontent.com/po1o/prompto/main/themes/schema.json",
   "type": "object",
   "title": "The Prompto theme definition",
-  "description": "https://prompto.dev/docs/configuration/general",
+  "description": "https://github.com/po1o/prompto/blob/main/docs/configuration.md",
   "definitions": {
     "color": {
       "anyOf": [
@@ -19,14 +19,14 @@
       "type": "string",
       "pattern": "^(#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})|^([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])$|black|red|green|yellow|blue|magenta|cyan|white|default|darkGray|lightRed|lightGreen|lightYellow|lightBlue|lightMagenta|lightCyan|lightWhite|transparent|parentBackground|parentForeground|background|foreground|accent)$",
       "title": "Color string",
-      "description": "https://prompto.dev/docs/configuration/colors",
+      "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/colors.md",
       "format": "color"
     },
     "palette_reference": {
       "type": "string",
       "pattern": "^p:.*$",
       "title": "Palette reference",
-      "description": "https://prompto.dev/docs/configuration/colors#palette"
+      "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/colors.md#palette"
     },
     "templates": {
       "type": "array",
@@ -192,13 +192,13 @@
     "segment": {
       "type": "object",
       "title": "Segment",
-      "description": "https://prompto.dev/docs/configuration/segments — type is optional when the table name implies it",
+      "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/segments.md — type is optional when the table name implies it",
       "default": {},
       "properties": {
         "type": {
           "type": "string",
           "title": "Segment Type",
-          "description": "https://prompto.dev/docs/configuration/segment",
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/segments.md",
           "enum": [
             "angular",
             "argocd",
@@ -281,7 +281,6 @@
             "sitecore",
             "spotify",
             "status",
-            "strava",
             "svelte",
             "svn",
             "swift",
@@ -299,7 +298,6 @@
             "vala",
             "vim",
             "wakatime",
-            "withings",
             "xmake",
             "yarn",
             "ytm",
@@ -308,7 +306,7 @@
         },
         "style": {
           "title": "Segment Style",
-          "description": "https://prompto.dev/docs/configuration/segment#style",
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/segments.md",
           "enum": [
             "powerline",
             "powerline_thin",
@@ -324,27 +322,27 @@
         "leading_style": {
           "type": "string",
           "title": "Leading separator alias",
-          "description": "https://prompto.dev/docs/configuration/segment#style"
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/segments.md"
         },
         "trailing_style": {
           "type": "string",
           "title": "Trailing separator alias",
-          "description": "https://prompto.dev/docs/configuration/segment#style"
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/segments.md"
         },
         "leading_separator": {
           "type": "string",
           "title": "Leading separator glyph",
-          "description": "https://prompto.dev/docs/configuration/segment#style"
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/segments.md"
         },
         "trailing_separator": {
           "type": "string",
           "title": "Trailing separator glyph",
-          "description": "https://prompto.dev/docs/configuration/segment#style"
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/segments.md"
         },
         "keep_when_empty": {
           "type": "boolean",
           "title": "Keep the separators when the segment renders no text",
-          "description": "https://prompto.dev/docs/configuration/segment#keep-when-empty",
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/segments.md",
           "default": false
         },
         "foreground": {
@@ -357,25 +355,25 @@
         },
         "foreground_templates": {
           "$ref": "#/definitions/templates",
-          "description": "https://prompto.dev/docs/configuration/colors#color-templates"
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/colors.md#color-templates"
         },
         "background": {
           "$ref": "#/definitions/color"
         },
         "background_templates": {
           "$ref": "#/definitions/templates",
-          "description": "https://prompto.dev/docs/configuration/colors#color-templates"
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/colors.md#color-templates"
         },
         "template": {
           "type": "string",
           "title": "Template text",
-          "description": "https://prompto.dev/docs/configuration/templates",
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/templates.md",
           "default": ""
         },
         "templates_logic": {
           "type": "string",
           "title": "Templates Logic",
-          "description": "https://prompto.dev/docs/configuration/segment",
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/segments.md",
           "enum": [
             "first_match",
             "join"
@@ -384,25 +382,25 @@
         "max_width": {
           "type": "integer",
           "title": "if the terminal width exceeds this value, the segment will be hidden",
-          "description": "https://prompto.dev/docs/configuration/segment",
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/segments.md",
           "default": 0
         },
         "min_width": {
           "type": "integer",
           "title": "if the terminal width is inferior than this value, the segment will be hidden",
-          "description": "https://prompto.dev/docs/configuration/segment",
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/segments.md",
           "default": 0
         },
         "options": {
           "type": "object",
           "title": "Segment options, used to change behavior/displaying",
-          "description": "https://prompto.dev/docs/configuration/segment#options",
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/segments.md",
           "default": {}
         },
         "properties": {
           "type": "object",
           "title": "Segment Properties (DEPRECATED)",
-          "description": "DEPRECATED: Use 'options' instead. This field is maintained for backward compatibility with version 3 configs and will be removed in a future version. See https://prompto.dev/docs/configuration/segment#options",
+          "description": "DEPRECATED: Use 'options' instead. This field is maintained for backward compatibility with version 3 configs and will be removed in a future version. See https://github.com/po1o/prompto/blob/main/docs/configuration/segments.md",
           "default": {},
           "deprecated": true,
           "deprecationMessage": "The 'properties' field is deprecated. Please rename it to 'options' in your configuration."
@@ -410,19 +408,19 @@
         "interactive": {
           "type": "boolean",
           "title": "Allow the use of interactive prompt escape sequences",
-          "description": "https://prompto.dev/docs/configuration/segment",
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/segments.md",
           "default": false
         },
         "alias": {
           "type": "string",
           "title": "Give the segment an alias for use in templates",
-          "description": "https://prompto.dev/docs/configuration/segment",
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/segments.md",
           "default": ""
         },
         "include_folders": {
           "type": "array",
           "title": "If specified, segment will only render in these folders",
-          "description": "https://prompto.dev/docs/configuration/segment#include--exclude-folders",
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/segments.md",
           "default": [],
           "items": {
             "type": "string"
@@ -431,7 +429,7 @@
         "exclude_folders": {
           "type": "array",
           "title": "Exclude rendering in these folders",
-          "description": "https://prompto.dev/docs/configuration/segment#include--exclude-folders",
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/segments.md",
           "default": [],
           "items": {
             "type": "string"
@@ -440,7 +438,7 @@
         "cache": {
           "type": "object",
           "title": "Cache settings",
-          "description": "https://prompto.dev/docs/configuration/segment#cache",
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/segments.md",
           "default": {},
           "properties": {
             "duration": {
@@ -449,7 +447,7 @@
             "strategy": {
               "type": "string",
               "title": "Cache strategy",
-              "description": "https://prompto.dev/docs/configuration/segment#strategy",
+              "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/segments.md",
               "default": "folder",
               "enum": [
                 "folder",
@@ -548,7 +546,7 @@
           },
           "then": {
             "title": "Angular CLI Segment",
-            "description": "https://prompto.dev/docs/segments/cli/angular",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/angular.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -585,7 +583,7 @@
           },
           "then": {
             "title": "ArgoCD Segment",
-            "description": "https://prompto.dev/docs/segments/cli/argocd"
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/argocd.md"
           }
         },
         {
@@ -601,7 +599,7 @@
           },
           "then": {
             "title": "Aurelia Segment",
-            "description": "https://prompto.dev/docs/segments/cli/aurelia",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/aurelia.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -638,7 +636,7 @@
           },
           "then": {
             "title": "AWS Segment",
-            "description": "https://prompto.dev/docs/segments/cloud/aws",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cloud/aws.md",
             "properties": {
               "options": {
                 "properties": {
@@ -667,14 +665,14 @@
           },
           "then": {
             "title": "Azure Segment",
-            "description": "https://prompto.dev/docs/segments/cloud/az",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cloud/az.md",
             "properties": {
               "options": {
                 "properties": {
                   "source": {
                     "type": "string",
                     "title": "Source",
-                    "description": "https://prompto.dev/docs/segments/cloud/az#options",
+                    "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cloud/az.md#options",
                     "default": "first_match",
                     "enum": [
                       "cli",
@@ -700,7 +698,7 @@
           },
           "then": {
             "title": "Azure Developer CLI Segment",
-            "description": "https://prompto.dev/docs/segments/cloud/azd"
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cloud/azd.md"
           }
         },
         {
@@ -716,7 +714,7 @@
           },
           "then": {
             "title": "Azure Function Segment",
-            "description": "https://prompto.dev/docs/segments/cloud/azfunc",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cloud/azfunc.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -756,7 +754,7 @@
           },
           "then": {
             "title": "Battery Segment",
-            "description": "https://prompto.dev/docs/segments/system/battery",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/system/battery.md",
             "properties": {
               "options": {
                 "properties": {
@@ -809,7 +807,7 @@
           },
           "then": {
             "title": "Bazel Segment",
-            "description": "https://prompto.dev/docs/segments/cli/bazel",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/bazel.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -864,7 +862,7 @@
           },
           "then": {
             "title": "Brewfather Batch Status",
-            "description": "https://prompto.dev/docs/segments/web/brewfather",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/web/brewfather.md",
             "properties": {
               "options": {
                 "properties": {
@@ -992,7 +990,7 @@
           },
           "then": {
             "title": "Buf Segment",
-            "description": "https://prompto.dev/docs/segments/cli/buf",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/buf.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -1031,7 +1029,7 @@
           },
           "then": {
             "title": "Bun CLI Segment",
-            "description": "https://prompto.dev/docs/segments/cli/bun",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/bun.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -1069,7 +1067,7 @@
           },
           "then": {
             "title": "Carbon Intensity Segment",
-            "description": "https://prompto.dev/docs/segments/web/carbonintensity",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/web/carbonintensity.md",
             "properties": {
               "options": {
                 "properties": {
@@ -1095,7 +1093,7 @@
           },
           "then": {
             "title": "CDS (SAP CAP) segment",
-            "description": "https://prompto.dev/docs/segments/cloud/cds",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cloud/cds.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -1134,7 +1132,7 @@
           },
           "then": {
             "title": "Clound Foundry CLI segment",
-            "description": "https://prompto.dev/docs/segments/cloud/cf",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cloud/cf.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -1172,7 +1170,7 @@
           },
           "then": {
             "title": "Clound Foundry Target segment",
-            "description": "https://prompto.dev/docs/segments/cloud/cftarget",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cloud/cftarget.md",
             "properties": {
               "options": {
                 "properties": {
@@ -1214,7 +1212,7 @@
           },
           "then": {
             "title": "Clojure Segment",
-            "description": "https://prompto.dev/docs/segments/languages/clojure",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/clojure.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -1258,7 +1256,7 @@
           },
           "then": {
             "title": "Cmake Segment",
-            "description": "https://prompto.dev/docs/segments/cli/cmake",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/cmake.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -1296,7 +1294,7 @@
           },
           "then": {
             "title": "Claude Code Segment",
-            "description": "https://prompto.dev/docs/segments/cli/claude",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/README.md",
             "properties": {
               "options": {
                 "unevaluatedProperties": false
@@ -1317,7 +1315,7 @@
           },
           "then": {
             "title": "GitHub Copilot Segment",
-            "description": "https://prompto.dev/docs/segments/cli/copilot",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/copilot.md",
             "properties": {
               "options": {
                 "properties": {
@@ -1343,7 +1341,7 @@
           },
           "then": {
             "title": "Connection Segment",
-            "description": "https://prompto.dev/docs/segments/system/connection",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/system/connection.md",
             "properties": {
               "options": {
                 "properties": {
@@ -1378,7 +1376,7 @@
           },
           "then": {
             "title": "Crystal Segment",
-            "description": "https://prompto.dev/docs/segments/languages/crystal",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/crystal.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -1416,7 +1414,7 @@
           },
           "then": {
             "title": "Dart Segment",
-            "description": "https://prompto.dev/docs/segments/languages/dart",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/dart.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -1462,7 +1460,7 @@
           },
           "then": {
             "title": "Deno CLI Segment",
-            "description": "https://prompto.dev/docs/segments/cli/deno",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/deno.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -1501,7 +1499,7 @@
           },
           "then": {
             "title": "Docker Segment",
-            "description": "https://prompto.dev/docs/segments/cli/docker",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/docker.md",
             "properties": {
               "options": {
                 "properties": {
@@ -1546,7 +1544,7 @@
           },
           "then": {
             "title": "Dotnet Segment",
-            "description": "https://prompto.dev/docs/segments/languages/dotnet",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/dotnet.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -1600,7 +1598,7 @@
           },
           "then": {
             "title": "Elixir Segment",
-            "description": "https://prompto.dev/docs/segments/languages/elixir",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/elixir.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -1639,7 +1637,7 @@
           },
           "then": {
             "title": "Displays the execution time of the previously executed command",
-            "description": "https://prompto.dev/docs/segments/system/executiontime",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/system/executiontime.md",
             "properties": {
               "options": {
                 "properties": {
@@ -1691,7 +1689,7 @@
           },
           "then": {
             "title": "Firebase Segment",
-            "description": "https://prompto.dev/docs/segments/cli/firebase"
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/firebase.md"
           }
         },
         {
@@ -1707,7 +1705,7 @@
           },
           "then": {
             "title": "Flutter Segment",
-            "description": "https://prompto.dev/docs/segments/cli/flutter",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/flutter.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -1753,7 +1751,7 @@
           },
           "then": {
             "title": "Fortran Segment",
-            "description": "https://prompto.dev/docs/segments/languages/fortran",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/fortran.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -1806,7 +1804,7 @@
           },
           "then": {
             "title": "Fossil Segment",
-            "description": "https://prompto.dev/docs/segments/scm/fossil",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/scm/fossil.md",
             "properties": {
               "options": {
                 "properties": {
@@ -1832,7 +1830,7 @@
           },
           "then": {
             "title": "GCP Segment",
-            "description": "https://prompto.dev/docs/segments/cloud/gcp"
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cloud/gcp.md"
           }
         },
         {
@@ -1848,7 +1846,7 @@
           },
           "then": {
             "title": "Git Segment",
-            "description": "https://prompto.dev/docs/segments/scm/git",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/scm/git.md",
             "properties": {
               "options": {
                 "properties": {
@@ -2060,7 +2058,7 @@
           },
           "then": {
             "title": "Display GitVersion segment",
-            "description": "https://prompto.dev/docs/segments/cli/gitversion"
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/gitversion.md"
           }
         },
         {
@@ -2076,7 +2074,7 @@
           },
           "then": {
             "title": "Golang Segment",
-            "description": "https://prompto.dev/docs/segments/languages/golang",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/go.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -2130,7 +2128,7 @@
           },
           "then": {
             "title": "Haskell Segment",
-            "description": "https://prompto.dev/docs/segments/languages/haskell",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/haskell.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -2183,7 +2181,7 @@
           },
           "then": {
             "title": "Helm segment",
-            "description": "https://prompto.dev/docs/segments/cli/helm",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/helm.md",
             "properties": {
               "options": {
                 "properties": {
@@ -2214,7 +2212,7 @@
           },
           "then": {
             "title": "HTTP segment",
-            "description": "https://prompto.dev/docs/segments/web/http",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/web/http.md",
             "properties": {
               "options": {
                 "properties": {
@@ -2253,7 +2251,7 @@
           },
           "then": {
             "title": "Display your external IP Address",
-            "description": "https://prompto.dev/docs/segments/web/ipify",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/web/ipify.md",
             "properties": {
               "options": {
                 "properties": {
@@ -2289,7 +2287,7 @@
           },
           "then": {
             "title": "Java Segment",
-            "description": "https://prompto.dev/docs/segments/languages/java",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/java.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -2338,7 +2336,7 @@
           },
           "then": {
             "title": "Jujutsu Segment",
-            "description": "https://prompto.dev/docs/segments/scm/jujutsu",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/scm/jujutsu.md",
             "properties": {
               "options": {
                 "properties": {
@@ -2397,7 +2395,7 @@
           },
           "then": {
             "title": "Julia Segment",
-            "description": "https://prompto.dev/docs/segments/languages/julia",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/julia.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -2434,7 +2432,7 @@
           },
           "then": {
             "title": "Kotlin Segment",
-            "description": "https://prompto.dev/docs/segments/languages/kotlin",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/kotlin.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -2473,7 +2471,7 @@
           },
           "then": {
             "title": "Kubectl Segment",
-            "description": "https://prompto.dev/docs/segments/cli/kubectl",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/kubectl.md",
             "properties": {
               "options": {
                 "properties": {
@@ -2520,7 +2518,7 @@
           },
           "then": {
             "title": "LastFM Segment",
-            "description": "https://prompto.dev/docs/segments/music/lastfm",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/music/lastfm.md",
             "properties": {
               "options": {
                 "properties": {
@@ -2570,7 +2568,7 @@
           },
           "then": {
             "title": "Lua Segment",
-            "description": "https://prompto.dev/docs/segments/languages/lua",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/lua.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -2614,7 +2612,7 @@
           },
           "then": {
             "title": "Mercurial Segment",
-            "description": "https://prompto.dev/docs/segments/scm/mercurial",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/scm/mercurial.md",
             "properties": {
               "options": {
                 "properties": {
@@ -2649,7 +2647,7 @@
           },
           "then": {
             "title": "Mojo Segment",
-            "description": "https://prompto.dev/docs/segments/languages/mojo",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/mojo.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -2700,7 +2698,7 @@
           },
           "then": {
             "title": "Maven Segment",
-            "description": "https://prompto.dev/docs/segments/cli/mvn",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/mvn.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -2737,7 +2735,7 @@
           },
           "then": {
             "title": "Nerdbank.GitVersion Segment",
-            "description": "https://prompto.dev/docs/segments/cli/nbgv"
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/nbgv.md"
           }
         },
         {
@@ -2753,7 +2751,7 @@
           },
           "then": {
             "title": "Display Nightscout segment",
-            "description": "https://prompto.dev/docs/segments/health/nightscout",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/health/nightscout.md",
             "properties": {
               "options": {
                 "properties": {
@@ -2794,7 +2792,7 @@
           },
           "then": {
             "title": "NBA Segment",
-            "description": "https://prompto.dev/docs/segments/web/nba",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/web/nba.md",
             "properties": {
               "options": {
                 "properties": {
@@ -2832,7 +2830,7 @@
           },
           "then": {
             "title": "Nim Segment",
-            "description": "https://prompto.dev/docs/segments/languages/nim",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/nim.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -2870,7 +2868,7 @@
           },
           "then": {
             "title": "Nix Shell",
-            "description": "https://prompto.dev/docs/segments/cli/nix-shell"
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/nix-shell.md"
           }
         },
         {
@@ -2886,7 +2884,7 @@
           },
           "then": {
             "title": "Node Segment",
-            "description": "https://prompto.dev/docs/segments/languages/node",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/node.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -2959,7 +2957,7 @@
           },
           "then": {
             "title": "NPM Segment",
-            "description": "https://prompto.dev/docs/segments/cli/npm",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/npm.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -2997,7 +2995,7 @@
           },
           "then": {
             "title": "Nx Segment",
-            "description": "https://prompto.dev/docs/segments/cli/nx",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/nx.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -3035,7 +3033,7 @@
           },
           "then": {
             "title": "OCaml Segment",
-            "description": "https://prompto.dev/docs/segments/languages/ocaml",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/ocaml.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -3076,7 +3074,7 @@
           },
           "then": {
             "title": "Operating System Segment",
-            "description": "https://prompto.dev/docs/segments/system/os",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/system/os.md",
             "properties": {
               "options": {
                 "properties": {
@@ -3309,7 +3307,7 @@
           },
           "then": {
             "title": "Open Weather Map Segment",
-            "description": "https://prompto.dev/docs/segments/web/owm",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/web/owm.md",
             "properties": {
               "options": {
                 "properties": {
@@ -3358,7 +3356,7 @@
           },
           "then": {
             "title": "Path Segment",
-            "description": "https://prompto.dev/docs/segments/system/path",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/system/path.md",
             "properties": {
               "options": {
                 "properties": {
@@ -3531,7 +3529,7 @@
           },
           "then": {
             "title": "Perl Segment",
-            "description": "https://prompto.dev/docs/segments/languages/perl",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/perl.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -3571,7 +3569,7 @@
           },
           "then": {
             "title": "PHP Segment",
-            "description": "https://prompto.dev/docs/segments/languages/php",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/php.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -3612,7 +3610,7 @@
           },
           "then": {
             "title": "Plastic SCM Segment",
-            "description": "https://prompto.dev/docs/segments/scm/plastic",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/scm/plastic.md",
             "properties": {
               "options": {
                 "properties": {
@@ -3671,7 +3669,7 @@
           },
           "then": {
             "title": "PNPM Segment",
-            "description": "https://prompto.dev/docs/segments/cli/pnpm",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/pnpm.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -3709,7 +3707,7 @@
           },
           "then": {
             "title": "Project Segment",
-            "description": "https://prompto.dev/docs/segments/system/project",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/system/project.md",
             "properties": {
               "options": {
                 "properties": {
@@ -3737,7 +3735,7 @@
           },
           "then": {
             "title": "Pulumi Segment",
-            "description": "https://prompto.dev/docs/segments/cloud/pulumi",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cloud/pulumi.md",
             "properties": {
               "options": {
                 "properties": {
@@ -3772,7 +3770,7 @@
           },
           "then": {
             "title": "Python Segment",
-            "description": "https://prompto.dev/docs/segments/languages/python",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/python.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -3854,7 +3852,7 @@
           },
           "then": {
             "title": "Quasar Segment",
-            "description": "https://prompto.dev/docs/segments/cli/quasar",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/quasar.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -3898,7 +3896,7 @@
           },
           "then": {
             "title": "R Segment",
-            "description": "https://prompto.dev/docs/segments/languages/r",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/r.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -3943,7 +3941,7 @@
           },
           "then": {
             "title": "React Segment",
-            "description": "https://prompto.dev/docs/segments/cli/react",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/react.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -3980,7 +3978,7 @@
           },
           "then": {
             "title": "Root Segment",
-            "description": "https://prompto.dev/docs/segments/system/root"
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/system/root.md"
           }
         },
         {
@@ -3996,7 +3994,7 @@
           },
           "then": {
             "title": "Ruby Segment",
-            "description": "https://prompto.dev/docs/segments/languages/ruby",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/ruby.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -4039,7 +4037,7 @@
           },
           "then": {
             "title": "Rust Segment",
-            "description": "https://prompto.dev/docs/segments/languages/rust",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/rust.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -4078,7 +4076,7 @@
           },
           "then": {
             "title": "Sapling Segment",
-            "description": "https://prompto.dev/docs/segments/scm/sapling",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/scm/sapling.md",
             "properties": {
               "options": {
                 "properties": {
@@ -4113,7 +4111,7 @@
           },
           "then": {
             "title": "Session Segment",
-            "description": "https://prompto.dev/docs/segments/system/session"
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/system/session.md"
           }
         },
         {
@@ -4129,7 +4127,7 @@
           },
           "then": {
             "title": "Shell Segment",
-            "description": "https://prompto.dev/docs/segments/system/shell",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/system/shell.md",
             "properties": {
               "options": {
                 "properties": {
@@ -4165,7 +4163,7 @@
           },
           "then": {
             "title": "Sitecore Segment",
-            "description": "https://prompto.dev/docs/segments/cloud/sitecore",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cloud/sitecore.md",
             "properties": {
               "options": {
                 "properties": {
@@ -4194,7 +4192,7 @@
           },
           "then": {
             "title": "Spotify Segment",
-            "description": "https://prompto.dev/docs/segments/music/spotify",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/music/spotify.md",
             "properties": {
               "options": {
                 "properties": {
@@ -4235,7 +4233,7 @@
           },
           "then": {
             "title": "Status Segment",
-            "description": "https://prompto.dev/docs/segments/system/status",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/system/status.md",
             "properties": {
               "options": {
                 "properties": {
@@ -4267,71 +4265,6 @@
           "if": {
             "properties": {
               "type": {
-                "const": "strava"
-              }
-            },
-            "required": [
-              "type"
-            ]
-          },
-          "then": {
-            "title": "Display training data from Strava",
-            "description": "https://prompto.dev/docs/segments/health/strava",
-            "properties": {
-              "options": {
-                "properties": {
-                  "ride_icon": {
-                    "type": "string",
-                    "title": "Ride icon",
-                    "description": "Alternative icon for this activity type",
-                    "default": ""
-                  },
-                  "run_icon": {
-                    "type": "string",
-                    "title": "Run icon",
-                    "description": "Alternative icon for this activity type",
-                    "default": ""
-                  },
-                  "skiing_icon": {
-                    "type": "string",
-                    "title": "Skiing icon",
-                    "description": "Alternative icon for this activity type",
-                    "default": ""
-                  },
-                  "workout_icon": {
-                    "type": "string",
-                    "title": "Workout icon",
-                    "description": "Alternative icon for this activity type",
-                    "default": ""
-                  },
-                  "unknown_activity_icon": {
-                    "type": "string",
-                    "title": "Fallback icon",
-                    "description": "Fallback icon for other activity types",
-                    "default": ""
-                  },
-                  "http_timeout": {
-                    "$ref": "#/definitions/http_timeout"
-                  },
-                  "access_token": {
-                    "$ref": "#/definitions/access_token"
-                  },
-                  "refresh_token": {
-                    "$ref": "#/definitions/refresh_token"
-                  },
-                  "expires_in": {
-                    "$ref": "#/definitions/expires_in"
-                  }
-                },
-                "unevaluatedProperties": false
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "type": {
                 "const": "svelte"
               }
             },
@@ -4341,7 +4274,7 @@
           },
           "then": {
             "title": "Svelte Segment",
-            "description": "https://prompto.dev/docs/segments/cli/svelte",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/svelte.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -4378,7 +4311,7 @@
           },
           "then": {
             "title": "SVN Segment",
-            "description": "https://prompto.dev/docs/segments/scm/svn",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/scm/svn.md",
             "properties": {
               "options": {
                 "properties": {
@@ -4413,7 +4346,7 @@
           },
           "then": {
             "title": "Swift Segment",
-            "description": "https://prompto.dev/docs/segments/languages/swift",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/swift.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -4452,7 +4385,7 @@
           },
           "then": {
             "title": "Get sysinfo",
-            "description": "https://prompto.dev/docs/segments/system/sysinfo",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/system/sysinfo.md",
             "properties": {
               "options": {
                 "properties": {
@@ -4481,7 +4414,7 @@
           },
           "then": {
             "title": "Talosctl Segment",
-            "description": "https://prompto.dev/docs/segments/cli/talosctl"
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/talosctl.md"
           }
         },
         {
@@ -4497,7 +4430,7 @@
           },
           "then": {
             "title": "Tauri Segment",
-            "description": "https://prompto.dev/docs/segments/cli/tauri",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/tauri.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -4539,7 +4472,7 @@
           },
           "then": {
             "title": "Terraform Segment",
-            "description": "https://prompto.dev/docs/segments/cli/terraform",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/terraform.md",
             "properties": {
               "options": {
                 "properties": {
@@ -4574,7 +4507,7 @@
           },
           "then": {
             "title": "Text Segment",
-            "description": "https://prompto.dev/docs/segments/system/text"
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/system/text.md"
           }
         },
         {
@@ -4590,7 +4523,7 @@
           },
           "then": {
             "title": "Time Segment",
-            "description": "https://prompto.dev/docs/segments/system/time",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/system/time.md",
             "properties": {
               "options": {
                 "properties": {
@@ -4619,7 +4552,7 @@
           },
           "then": {
             "title": "Todoist Segment",
-            "description": "https://prompto.dev/docs/segments/web/todoist",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/web/todoist.md",
             "properties": {
               "options": {
                 "properties": {
@@ -4650,7 +4583,7 @@
           },
           "then": {
             "title": "UI5 tooling CLI segment",
-            "description": "https://prompto.dev/docs/segments/cli/ui5tooling",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/ui5tooling.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -4687,7 +4620,7 @@
           },
           "then": {
             "title": "Umbraco Segment",
-            "description": "https://prompto.dev/docs/segments/cli/umbraco"
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/umbraco.md"
           }
         },
         {
@@ -4703,7 +4636,7 @@
           },
           "then": {
             "title": "Unity Segment",
-            "description": "https://prompto.dev/docs/segments/cli/unity",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/unity.md",
             "properties": {
               "options": {
                 "properties": {
@@ -4729,7 +4662,7 @@
           },
           "then": {
             "title": "V Segment",
-            "description": "https://prompto.dev/docs/segments/languages/v",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/v.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -4766,7 +4699,7 @@
           },
           "then": {
             "title": "Vala Segment",
-            "description": "https://prompto.dev/docs/segments/languages/vala",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/vala.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -4803,7 +4736,7 @@
           },
           "then": {
             "title": "Wakatime",
-            "description": "https://prompto.dev/docs/segments/web/wakatime",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/web/wakatime.md",
             "properties": {
               "options": {
                 "properties": {
@@ -4826,41 +4759,6 @@
           "if": {
             "properties": {
               "type": {
-                "const": "withings"
-              }
-            },
-            "required": [
-              "type"
-            ]
-          },
-          "then": {
-            "title": "Display activity data from Withings",
-            "description": "https://prompto.dev/docs/segments/health/withings",
-            "properties": {
-              "options": {
-                "properties": {
-                  "http_timeout": {
-                    "$ref": "#/definitions/http_timeout"
-                  },
-                  "access_token": {
-                    "$ref": "#/definitions/access_token"
-                  },
-                  "refresh_token": {
-                    "$ref": "#/definitions/refresh_token"
-                  },
-                  "expires_in": {
-                    "$ref": "#/definitions/expires_in"
-                  }
-                },
-                "unevaluatedProperties": false
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "type": {
                 "const": "xmake"
               }
             },
@@ -4870,7 +4768,7 @@
           },
           "then": {
             "title": "XMake Segment",
-            "description": "https://prompto.dev/docs/segments/cli/xmake",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/xmake.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -4907,7 +4805,7 @@
           },
           "then": {
             "title": "Yarn Segment",
-            "description": "https://prompto.dev/docs/segments/cli/yarn",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/cli/yarn.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -4945,7 +4843,7 @@
           },
           "then": {
             "title": "YouTube Music Desktop App Segment",
-            "description": "https://prompto.dev/docs/segments/music/ytm",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/music/ytm.md",
             "properties": {
               "options": {
                 "properties": {
@@ -4995,7 +4893,7 @@
           },
           "then": {
             "title": "Zig Segment",
-            "description": "https://prompto.dev/docs/segments/languages/zig",
+            "description": "https://github.com/po1o/prompto/blob/main/docs/segments/languages/zig.md",
             "properties": {
               "options": {
                 "allOf": [
@@ -5025,7 +4923,7 @@
     },
     "prompt_line": {
       "type": "object",
-      "description": "https://prompto.dev/docs/configuration/layout",
+      "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/layout.md",
       "allOf": [
         {
           "if": {
@@ -5085,7 +4983,7 @@
               "overflow": {
                 "type": "string",
                 "title": "Block overflow",
-                "description": "https://prompto.dev/docs/configuration/block#overflow",
+                "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/layout.md",
                 "enum": [
                   "break",
                   "hide"
@@ -5094,7 +4992,7 @@
               },
               "filler": {
                 "$ref": "#/definitions/filler",
-                "description": "https://prompto.dev/docs/configuration/block#filler"
+                "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/layout.md"
               }
             }
           }
@@ -5104,22 +5002,22 @@
         "filler": {
           "type": "string",
           "title": "Filler",
-          "description": "https://prompto.dev/docs/configuration/block#filler",
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/layout.md",
           "default": ""
         },
         "leading_separator": {
           "type": "string",
           "title": "Leading separator glyph",
-          "description": "https://prompto.dev/docs/configuration/block#style"
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/layout.md"
         },
         "trailing_separator": {
           "type": "string",
           "title": "Trailing separator glyph",
-          "description": "https://prompto.dev/docs/configuration/block#style"
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/layout.md"
         },
         "style": {
           "title": "Separator alias shortcut",
-          "description": "https://prompto.dev/docs/configuration/block#style",
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/layout.md",
           "enum": [
             "powerline",
             "powerline_thin",
@@ -5135,17 +5033,17 @@
         "leading_style": {
           "type": "string",
           "title": "Leading separator alias",
-          "description": "https://prompto.dev/docs/configuration/block#style"
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/layout.md"
         },
         "trailing_style": {
           "type": "string",
           "title": "Trailing separator alias",
-          "description": "https://prompto.dev/docs/configuration/block#style"
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/layout.md"
         },
         "segments": {
           "type": "array",
           "title": "Segment names rendered on this line",
-          "description": "https://prompto.dev/docs/configuration/layout#prompt-line-object",
+          "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/layout.md#prompt-line-object",
           "items": {
             "type": "string"
           }
@@ -5191,13 +5089,13 @@
     "cursor_padding": {
       "type": "boolean",
       "title": "Cursor Padding",
-      "description": "https://prompto.dev/docs/configuration/general#general-settings",
+      "description": "https://github.com/po1o/prompto/blob/main/docs/configuration.md",
       "default": true
     },
     "enable_cursor_positioning": {
       "type": "boolean",
       "title": "Enable Cursor Positioning",
-      "description": "https://prompto.dev/docs/configuration/general#general-settings",
+      "description": "https://github.com/po1o/prompto/blob/main/docs/configuration.md",
       "default": false
     },
     "shell_integration": {
@@ -5208,19 +5106,19 @@
     "pwd": {
       "type": "string",
       "title": "Enable OSC99/7/51",
-      "description": "https://prompto.dev/docs/configuration/general#general-settings",
+      "description": "https://github.com/po1o/prompto/blob/main/docs/configuration.md",
       "default": ""
     },
     "patch_pwsh_bleed": {
       "type": "boolean",
       "title": "Patch PowerShell Color Bleed",
-      "description": "https://prompto.dev/docs/configuration/general#general-settings",
+      "description": "https://github.com/po1o/prompto/blob/main/docs/configuration.md",
       "default": false
     },
     "console_title_template": {
       "type": "string",
       "title": "Console Title Template",
-      "description": "https://prompto.dev/docs/configuration/title#console-title-template",
+      "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/extras.md#console-title",
       "default": "{{ .Shell }} in {{ .Folder }}"
     },
     "terminal_background": {
@@ -5229,7 +5127,7 @@
     "tooltips": {
       "type": "array",
       "title": "Tooltip list, prompt elements to display based on context",
-      "description": "https://prompto.dev/docs/configuration/tooltips",
+      "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/extras.md#tooltips",
       "default": [],
       "items": {
         "allOf": [
@@ -5255,22 +5153,22 @@
     "valid_line": {
       "$ref": "#/definitions/extra_prompt",
       "title": "Valid Line Setting (for PowerShell only)",
-      "description": "https://prompto.dev/docs/configuration/line-error"
+      "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/extras.md#valid-and-error-line"
     },
     "error_line": {
       "$ref": "#/definitions/extra_prompt",
       "title": "Error Line Setting (for PowerShell only)",
-      "description": "https://prompto.dev/docs/configuration/line-error"
+      "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/extras.md#valid-and-error-line"
     },
     "debug_prompt": {
       "$ref": "#/definitions/extra_prompt",
       "title": "Debug Prompt Setting (for PowerShell only)",
-      "description": "https://prompto.dev/docs/configuration/debug-prompt"
+      "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/extras.md#debug-prompt"
     },
     "palette": {
       "type": "object",
       "title": "Palette",
-      "description": "https://prompto.dev/docs/configuration/colors#palette",
+      "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/colors.md#palette",
       "default": {},
       "patternProperties": {
         ".*": {
@@ -5281,7 +5179,7 @@
     "palettes": {
       "type": "object",
       "title": "Palettes",
-      "description": "https://prompto.dev/docs/configuration/colors#palettes",
+      "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/colors.md#palettes",
       "default": {},
       "properties": {
         "template": {
@@ -5302,7 +5200,7 @@
     "cycle": {
       "type": "array",
       "title": "List of settings to cycle through segment by segment",
-      "description": "https://prompto.dev/docs/configuration/colors#cycle",
+      "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/colors.md#cycle",
       "default": [],
       "items": {
         "properties": {
@@ -5334,13 +5232,13 @@
     "var": {
       "type": "object",
       "title": "Config variables to use in templates (can be any value)",
-      "description": "https://prompto.dev/docs/configuration/templates#config-variables",
+      "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/templates.md#config-variables",
       "default": {}
     },
     "maps": {
       "type": "object",
       "title": "Custom text mappings",
-      "description": "https://prompto.dev/docs/configuration/general#maps",
+      "description": "https://github.com/po1o/prompto/blob/main/docs/configuration.md",
       "default": {},
       "items": {
         "properties": {
@@ -5364,7 +5262,7 @@
     "tooltips_action": {
       "type": "string",
       "title": "Tooltips action",
-      "description": "https://prompto.dev/docs/configuration/tooltips#tooltips-action",
+      "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/extras.md#tooltips",
       "enum": [
         "replace",
         "extend",
@@ -5375,7 +5273,7 @@
     "prompt": {
       "type": "array",
       "title": "Left-aligned primary prompt lines",
-      "description": "https://prompto.dev/docs/configuration/layout#prompt-families",
+      "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/layout.md#prompt-families",
       "default": [],
       "items": {
         "$ref": "#/definitions/prompt_line"
@@ -5384,7 +5282,7 @@
     "rprompt": {
       "type": "array",
       "title": "Right-aligned primary prompt lines",
-      "description": "https://prompto.dev/docs/configuration/layout#prompt-families",
+      "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/layout.md#prompt-families",
       "default": [],
       "items": {
         "$ref": "#/definitions/prompt_line"
@@ -5393,7 +5291,7 @@
     "secondary": {
       "type": "array",
       "title": "Continuation prompt lines",
-      "description": "https://prompto.dev/docs/configuration/layout#prompt-families",
+      "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/layout.md#prompt-families",
       "default": [],
       "items": {
         "$ref": "#/definitions/prompt_line"
@@ -5402,7 +5300,7 @@
     "transient": {
       "type": "array",
       "title": "Left transient prompt lines",
-      "description": "https://prompto.dev/docs/configuration/layout#prompt-families",
+      "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/layout.md#prompt-families",
       "default": [],
       "items": {
         "$ref": "#/definitions/prompt_line"
@@ -5411,7 +5309,7 @@
     "rtransient": {
       "type": "array",
       "title": "Right transient prompt lines",
-      "description": "https://prompto.dev/docs/configuration/layout#prompt-families",
+      "description": "https://github.com/po1o/prompto/blob/main/docs/configuration/layout.md#prompt-families",
       "default": [],
       "items": {
         "$ref": "#/definitions/prompt_line"
@@ -5493,7 +5391,7 @@
     ]
   },
   "patternProperties": {
-    "^(angular|argocd|aurelia|aws|az|azd|azfunc|battery|bazel|brewfather|buf|bun|carbonintensity|cds|cf|cftarget|clojure|cmake|connection|copilot|crystal|dart|deno|docker|dotnet|elixir|executiontime|exit|firebase|flutter|fortran|fossil|gcp|git|gitversion|go|haskell|helm|http|ipify|java|jujutsu|julia|kotlin|kubectl|lastfm|lua|mercurial|mojo|mvn|nba|nbgv|nightscout|nim|nix-shell|node|npm|nx|ocaml|os|owm|path|perl|php|plastic|pnpm|project|pulumi|python|quasar|r|react|root|ruby|rust|sapling|session|shell|sitecore|spotify|status|strava|svelte|svn|swift|sysinfo|talosctl|tauri|terraform|text|time|todoist|ui5tooling|umbraco|unity|v|vala|vim|wakatime|withings|xmake|yarn|ytm|zig)$": {
+    "^(angular|argocd|aurelia|aws|az|azd|azfunc|battery|bazel|brewfather|buf|bun|carbonintensity|cds|cf|cftarget|clojure|cmake|connection|copilot|crystal|dart|deno|docker|dotnet|elixir|executiontime|exit|firebase|flutter|fortran|fossil|gcp|git|gitversion|go|haskell|helm|http|ipify|java|jujutsu|julia|kotlin|kubectl|lastfm|lua|mercurial|mojo|mvn|nba|nbgv|nightscout|nim|nix-shell|node|npm|nx|ocaml|os|owm|path|perl|php|plastic|pnpm|project|pulumi|python|quasar|r|react|root|ruby|rust|sapling|session|shell|sitecore|spotify|status|svelte|svn|swift|sysinfo|talosctl|tauri|terraform|text|time|todoist|ui5tooling|umbraco|unity|v|vala|vim|wakatime|xmake|yarn|ytm|zig)$": {
       "title": "A segment definition, or named instances of this segment type",
       "anyOf": [
         {
@@ -5509,7 +5407,7 @@
         }
       ]
     },
-    "^(angular|argocd|aurelia|aws|az|azd|azfunc|battery|bazel|brewfather|buf|bun|carbonintensity|cds|cf|cftarget|clojure|cmake|connection|copilot|crystal|dart|deno|docker|dotnet|elixir|executiontime|exit|firebase|flutter|fortran|fossil|gcp|git|gitversion|go|haskell|helm|http|ipify|java|jujutsu|julia|kotlin|kubectl|lastfm|lua|mercurial|mojo|mvn|nba|nbgv|nightscout|nim|nix-shell|node|npm|nx|ocaml|os|owm|path|perl|php|plastic|pnpm|project|pulumi|python|quasar|r|react|root|ruby|rust|sapling|session|shell|sitecore|spotify|status|strava|svelte|svn|swift|sysinfo|talosctl|tauri|terraform|text|time|todoist|ui5tooling|umbraco|unity|v|vala|vim|wakatime|withings|xmake|yarn|ytm|zig)\\..+$": {
+    "^(angular|argocd|aurelia|aws|az|azd|azfunc|battery|bazel|brewfather|buf|bun|carbonintensity|cds|cf|cftarget|clojure|cmake|connection|copilot|crystal|dart|deno|docker|dotnet|elixir|executiontime|exit|firebase|flutter|fortran|fossil|gcp|git|gitversion|go|haskell|helm|http|ipify|java|jujutsu|julia|kotlin|kubectl|lastfm|lua|mercurial|mojo|mvn|nba|nbgv|nightscout|nim|nix-shell|node|npm|nx|ocaml|os|owm|path|perl|php|plastic|pnpm|project|pulumi|python|quasar|r|react|root|ruby|rust|sapling|session|shell|sitecore|spotify|status|svelte|svn|swift|sysinfo|talosctl|tauri|terraform|text|time|todoist|ui5tooling|umbraco|unity|v|vala|vim|wakatime|xmake|yarn|ytm|zig)\\..+$": {
       "title": "One named instance of a segment type, e.g. git.work",
       "$ref": "#/definitions/segment"
     }

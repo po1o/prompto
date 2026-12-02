@@ -3,5 +3,3 @@
 ## Pages
 
 - [Nightscout](./nightscout.md)
-- [Strava](./strava.md)
-- [Withings](./withings.md)

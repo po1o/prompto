@@ -35,7 +35,6 @@ prompt:
         - path
         - git
         - executiontime
-        - strava
         - status
 session:
     background: '#c386f1'
@@ -52,20 +51,3 @@ status:
         always_enabled: true
     template: '<parentBackground></>  '
     trailing_separator: 
-strava:
-    background: '#000000'
-    background_templates:
-        - '{{ if gt .Hours 100 }}#dc3545{{ end }}'
-        - '{{ if and (lt .Hours 100) (gt .Hours 50) }}#ffc107{{ end }}'
-        - '{{ if lt .Hours 50 }}#28a745{{ end }}'
-    foreground: '#ffffff'
-    foreground_templates:
-        - '{{ if gt .Hours 100 }}#FFFFFF{{ end }}'
-        - '{{ if and (lt .Hours 100) (gt .Hours 50) }}#343a40{{ end }}'
-        - '{{ if lt .Hours 50 }}#FFFFFF{{ end }}'
-    options:
-        access_token: 0ccbd2ac1e37a5b84101468df3d367177fe02ab3
-        http_timeout: 1500
-        refresh_token: "111111111111111111111111111111"
-    trailing_separator: ""
-    template: ' {{.Name}} {{.Ago}} {{.Icon}} '
