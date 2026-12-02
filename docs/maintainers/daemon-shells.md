@@ -8,8 +8,8 @@ description: How each shell detects vim-mode changes and routes the resulting
 
 Contributors modifying:
 
-- `src/shell/scripts/prompto.{bash,fish,ps1,zsh}` (the embedded shell scripts)
-- `src/shell/{init,bash,fish,pwsh,zsh}.go` (the Go-side init helpers)
+- `src/shell/scripts/prompto.{bash,fish,zsh}` (the embedded shell scripts)
+- `src/shell/{init,bash,fish,zsh}.go` (the Go-side init helpers)
 - Anything in `src/daemon/` that crosses the shell boundary
   (`PromptRequest.repaint`, `--repaint` CLI flag, daemon-side cancel kind)
 
@@ -37,7 +37,6 @@ git/k8s/etc. computation and starts fresh. Vim toggles then feel laggy.
 |---|---|---|---|---|
 | Zsh | `_prompto_zle-keymap-select` (decorating ZLE's `zle-keymap-select` widget) | `zle reset-prompt` | `_prompto_vim_mode_repaint=1` shell variable | no |
 | Fish | `_prompto_on_bind_mode_change --on-variable fish_bind_mode` | `commandline -f repaint` | `_prompto_vim_mode_repaint 1` global variable | no |
-| PowerShell | `Set-PSReadLineKeyHandler -ViMode Command/Insert` on the mode-switch keys | `[Microsoft.PowerShell.PSConsoleReadLine]::InvokePrompt()` | `$script:VimModeRepaint = $true` | no |
 | Bash | `_prompto_ble_keymap_change` via ble.sh keymap hook | ble.sh repaint (`ble/widget/...`) | `_prompto_vim_mode_repaint=1` shell variable | **yes — `ble.sh` must be sourced first** |
 
 A snapshot test in `src/shell/daemon_scripts_test.go`
@@ -105,36 +104,6 @@ the handler is dormant. Documented here so it isn't mistaken for dead code.
 - Common failure: `fish_bind_mode` updates synchronously but the handler
   runs *after* `fish_prompt`, so the first redraw after init may use stale
   mode. The handler triggers a re-render to compensate.
-
-## PowerShell — `src/shell/scripts/prompto.ps1`
-
-### Detection mechanism
-
-`Set-PSReadLineKeyHandler -ViMode Command/Insert` bindings on the keys that
-toggle vim modes (Escape, i, a, Enter in command mode, etc.). Requires
-`Set-PSReadLineOption -EditMode Vi` upstream.
-
-### Redraw trigger
-
-`[Microsoft.PowerShell.PSConsoleReadLine]::InvokePrompt()` from inside the
-key handler. Some handlers also call the native PSReadLine method (e.g.
-`ViCommandMode()`) so PSReadLine's own state machine progresses.
-
-### `--repaint` wiring
-
-1. Key handler sets `$script:VimModeRepaint = $true`.
-2. Handler calls `InvokePrompt()`, which re-runs the `prompt` function.
-3. `prompt` reads `$script:VimModeRepaint`, appends `--repaint` to the
-   prompto invocation, then clears the flag.
-4. Daemon takes the Soft-Cancel path.
-
-### Debugging tips
-
-- List active key handlers: `Get-PSReadLineKeyHandler -Chord Escape`.
-- `Set-PSReadLineOption -EditMode Vi` is a prerequisite — without it the
-  vim-mode handlers are never reachable.
-- Common failure: another module (e.g. PSFzf, Terminal-Icons) rebinds keys
-  after prompto's init runs. Document init order in `$PROFILE`.
 
 ## Bash + ble.sh — `src/shell/scripts/prompto.bash`
 

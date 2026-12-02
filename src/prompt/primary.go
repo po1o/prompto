@@ -103,7 +103,7 @@ func (e *Engine) needsPrimaryRightPrompt() bool {
 	}
 
 	switch e.Env.Shell() {
-	case shell.PWSH, shell.GENERIC, shell.ZSH:
+	case shell.GENERIC, shell.ZSH:
 		return true
 	default:
 		return false

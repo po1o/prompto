@@ -19,15 +19,6 @@ aws:
 az:
     background: cyan
     foreground: black
-    options:
-        source: cli
-    style: powerline
-    template: ' {{ .Name }} [ {{ .Origin }} ] '
-az.2:
-    background: darkGray
-    foreground: lightWhite
-    options:
-        source: pwsh
     style: powerline
     template: ' {{ .Name }} [ {{ .Origin }} ] '
 console_title_template: '{{if .Root}}root :: {{end}}{{.Shell}} :: {{.Folder}}'
@@ -101,7 +92,6 @@ prompt:
         - text
         - kubectl
         - az
-        - az.2
         - aws
     - segments:
         - os

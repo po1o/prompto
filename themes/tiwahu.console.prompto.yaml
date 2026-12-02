@@ -111,7 +111,6 @@ shell:
             fish: ~>
             lua: '>'
             nu: :)
-            pwsh: '>'
             shell: '>'
             zsh: '%'
     template: '{{ .Name }} '

@@ -226,7 +226,6 @@ type Flags struct {
 	Type          string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`                                           // Prompt type (primary, secondary, etc.)
 	PipeStatus    string                 `protobuf:"bytes,2,opt,name=pipe_status,json=pipeStatus,proto3" json:"pipe_status,omitempty"`             // Pipe status codes
 	ConfigPath    string                 `protobuf:"bytes,3,opt,name=config_path,json=configPath,proto3" json:"config_path,omitempty"`             // Config file path
-	Pswd          string                 `protobuf:"bytes,4,opt,name=pswd,proto3" json:"pswd,omitempty"`                                           // PowerShell working directory
 	Shell         string                 `protobuf:"bytes,5,opt,name=shell,proto3" json:"shell,omitempty"`                                         // Shell name
 	ShellVersion  string                 `protobuf:"bytes,6,opt,name=shell_version,json=shellVersion,proto3" json:"shell_version,omitempty"`       // Shell version
 	Command       string                 `protobuf:"bytes,30,opt,name=command,proto3" json:"command,omitempty"`                                    // Tooltip/auxiliary command context
@@ -304,13 +303,6 @@ func (x *Flags) GetPipeStatus() string {
 func (x *Flags) GetConfigPath() string {
 	if x != nil {
 		return x.ConfigPath
-	}
-	return ""
-}
-
-func (x *Flags) GetPswd() string {
-	if x != nil {
-		return x.Pswd
 	}
 	return ""
 }
@@ -1240,14 +1232,13 @@ const file_daemon_proto_rawDesc = "" +
 	"\arepaint\x18\a \x01(\bR\arepaint\x1a6\n" +
 	"\bEnvEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xc9\x06\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xc1\x06\n" +
 	"\x05Flags\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x1f\n" +
 	"\vpipe_status\x18\x02 \x01(\tR\n" +
 	"pipeStatus\x12\x1f\n" +
 	"\vconfig_path\x18\x03 \x01(\tR\n" +
-	"configPath\x12\x12\n" +
-	"\x04pswd\x18\x04 \x01(\tR\x04pswd\x12\x14\n" +
+	"configPath\x12\x14\n" +
 	"\x05shell\x18\x05 \x01(\tR\x05shell\x12#\n" +
 	"\rshell_version\x18\x06 \x01(\tR\fshellVersion\x12\x18\n" +
 	"\acommand\x18\x1e \x01(\tR\acommand\x12\x10\n" +
@@ -1279,7 +1270,7 @@ const file_daemon_proto_rawDesc = "" +
 	"is_primary\x18\x1a \x01(\bR\tisPrimary\x12\x14\n" +
 	"\x05plain\x18\x1b \x01(\bR\x05plain\x12\x14\n" +
 	"\x05force\x18\x1c \x01(\bR\x05force\x12\x19\n" +
-	"\bvim_mode\x18\x1d \x01(\tR\avimMode\"\xde\x01\n" +
+	"\bvim_mode\x18\x1d \x01(\tR\avimModeJ\x04\b\x04\x10\x05R\x04pswd\"\xde\x01\n" +
 	"\x0ePromptResponse\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x1d\n" +
 	"\n" +

@@ -149,7 +149,7 @@ func TestFeaturesDaemon(t *testing.T) {
 }
 
 func TestFeaturesDaemonAlwaysEnablesTransientForSupportedShells(t *testing.T) {
-	supportedShells := []string{shell.BASH, shell.ZSH, shell.FISH, shell.PWSH}
+	supportedShells := []string{shell.BASH, shell.ZSH, shell.FISH}
 
 	for _, sh := range supportedShells {
 		env := &mock.Environment{}

@@ -47,8 +47,6 @@ shell:
         mapped_shell_names:
             bash: Bash
             cmd: Cmd
-            powershell: Shell
-            pwsh: Shell
     template: '  {{ .Name }}'
 status:
     foreground: '#b8ff75'

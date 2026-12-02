@@ -107,12 +107,12 @@ Use `palettes` when you want runtime palette selection.
 
 ```yaml
 palettes:
-  template: "{{ if eq .Shell \"pwsh\" }}windows{{ else }}unix{{ end }}"
+  template: "{{ if eq .Shell \"fish\" }}fish{{ else }}default{{ end }}"
   list:
-    unix:
+    default:
       fg: "#e6edf3"
       accent_bg: "#1f6feb"
-    windows:
+    fish:
       fg: "#ffffff"
       accent_bg: "#005fb8"
 ```

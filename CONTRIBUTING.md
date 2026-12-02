@@ -29,8 +29,8 @@ We have a `.devcontainer/devcontainer.json` file, meaning we are compatible with
 - [![Open in GitHub Codespaces][codespaces-badge]][codespaces-link], or
 - the [Visual Studio Code Remote - Containers][devcontainer-ext] extension.
 
-This Linux environment includes all shells supported by prompto, including Bash, ZSH,
-Fish and PowerShell, the latter of which is the default.
+This Linux environment includes all shells supported by prompto: Bash, ZSH and Fish.
+ZSH is the default.
 
 ### Configuring Devcontainer's Timezone & Theme
 

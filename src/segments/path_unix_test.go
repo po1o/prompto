@@ -284,27 +284,7 @@ var testAgnosterPathStyleCases = []testAgnosterPathStyleCase{
 		PathSeparator:       "/",
 		FolderSeparatorIcon: " > ",
 	},
-	{
-		Style:               AgnosterFull,
-		Expected:            "PSDRIVE: | src",
-		HomePath:            homeDir,
-		Pwd:                 "/foo",
-		Pswd:                "PSDRIVE:/src",
-		PathSeparator:       "/",
-		FolderSeparatorIcon: " | ",
-	},
 
-	{
-		Style:               AgnosterShort,
-		Expected:            ".. | src | init",
-		HomePath:            homeDir,
-		Pwd:                 "/foo",
-		Pswd:                "PSDRIVE:/src/init",
-		PathSeparator:       "/",
-		FolderSeparatorIcon: " | ",
-		MaxDepth:            2,
-		HideRootLocation:    true,
-	},
 	{
 		Style:               AgnosterShort,
 		Expected:            "usr > foo > bar > man",
@@ -313,17 +293,6 @@ var testAgnosterPathStyleCases = []testAgnosterPathStyleCase{
 		PathSeparator:       "/",
 		FolderSeparatorIcon: " > ",
 		MaxDepth:            3,
-	},
-	{
-		Style:               AgnosterShort,
-		Expected:            "PSDRIVE: | src",
-		HomePath:            homeDir,
-		Pwd:                 "/foo",
-		Pswd:                "PSDRIVE:/src",
-		PathSeparator:       "/",
-		FolderSeparatorIcon: " | ",
-		MaxDepth:            2,
-		HideRootLocation:    true,
 	},
 	{
 		Style:               AgnosterShort,
@@ -388,15 +357,6 @@ var testAgnosterPathStyleCases = []testAgnosterPathStyleCase{
 	},
 	{
 		Style:               AgnosterShort,
-		Expected:            "PSDRIVE: | .. | init",
-		HomePath:            homeDir,
-		Pwd:                 "/foo",
-		Pswd:                "PSDRIVE:/src/init",
-		PathSeparator:       "/",
-		FolderSeparatorIcon: " | ",
-	},
-	{
-		Style:               AgnosterShort,
 		Expected:            ".. > foo",
 		HomePath:            homeDir,
 		Pwd:                 homeDir + "/foo",
@@ -443,17 +403,6 @@ var testAgnosterPathStyleCases = []testAgnosterPathStyleCase{
 		PathSeparator:       "/",
 		FolderSeparatorIcon: " > ",
 		MaxDepth:            3,
-		HideRootLocation:    true,
-	},
-	{
-		Style:               AgnosterShort,
-		Expected:            "C: | ",
-		HomePath:            homeDir,
-		Pwd:                 "/mnt/c",
-		Pswd:                "C:",
-		PathSeparator:       "/",
-		FolderSeparatorIcon: " | ",
-		MaxDepth:            2,
 		HideRootLocation:    true,
 	},
 	{
@@ -704,9 +653,7 @@ func TestFolderPathCustomMappedLocations(t *testing.T) {
 	env.On("Home").Return(homeDir)
 	env.On("Pwd").Return(pwd)
 	env.On("GOOS").Return("")
-	args := &runtime.Flags{
-		PSWD: pwd,
-	}
+	args := &runtime.Flags{}
 	env.On("Flags").Return(args)
 	env.On("Shell").Return(shell.GENERIC)
 
@@ -781,7 +728,6 @@ func TestReplaceMappedLocations(t *testing.T) {
 func TestGetPwd(t *testing.T) {
 	cases := []struct {
 		Pwd                    string
-		Pswd                   string
 		Expected               string
 		MappedLocationsEnabled bool
 	}{
@@ -799,9 +745,6 @@ func TestGetPwd(t *testing.T) {
 		{MappedLocationsEnabled: false, Pwd: "/a/b/c/d/e/f/g", Expected: "#/e/f/g"},
 		{MappedLocationsEnabled: false, Pwd: homeDir + cdefg, Expected: homeDir + cdefg},
 		{MappedLocationsEnabled: true, Pwd: homeDir + cdefg, Expected: "~/c/d/e/f/g"},
-
-		{MappedLocationsEnabled: true, Pwd: "/w/d/x/w", Pswd: "/z/y/x/w", Expected: "/z/y/x/w"},
-		{MappedLocationsEnabled: false, Pwd: "/f/g/k/d/e/f/g", Pswd: "/a/b/c/d/e/f/g", Expected: "#/e/f/g"},
 	}
 
 	for _, tc := range cases {
@@ -810,11 +753,9 @@ func TestGetPwd(t *testing.T) {
 		env.On("Home").Return(homeDir)
 		env.On("Pwd").Return(tc.Pwd)
 		env.On("GOOS").Return("")
-		args := &runtime.Flags{
-			PSWD: tc.Pswd,
-		}
+		args := &runtime.Flags{}
 		env.On("Flags").Return(args)
-		env.On("Shell").Return(shell.PWSH)
+		env.On("Shell").Return(shell.GENERIC)
 
 		template.Cache = new(cache.Template)
 		template.Init(env, nil, nil)

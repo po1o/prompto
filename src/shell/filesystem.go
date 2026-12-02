@@ -19,8 +19,8 @@ var scriptPathCache string
 const scriptSigPrefix = "# prompto-sig: "
 
 func hasScript(env runtime.Environment) (string, bool) {
-	if env.Flags().Debug || env.Flags().Eval {
-		log.Debug("in debug or eval mode, no script path will be used")
+	if env.Flags().Debug {
+		log.Debug("in debug mode, no script path will be used")
 		return "", false
 	}
 
@@ -103,8 +103,6 @@ func shellScriptFingerprint(sh string) uint64 {
 
 func shellTemplate(sh string) string {
 	switch sh {
-	case PWSH:
-		return pwshInit
 	case ZSH:
 		return zshInit
 	case BASH:
@@ -118,10 +116,7 @@ func shellTemplate(sh string) string {
 
 func InitScriptName(flags *runtime.Flags) string {
 	sh := flags.Shell
-	switch flags.Shell {
-	case PWSH:
-		sh = "ps1"
-	case BASH:
+	if sh == BASH {
 		sh = "sh"
 	}
 

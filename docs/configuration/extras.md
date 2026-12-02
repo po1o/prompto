@@ -28,7 +28,6 @@ Current shell integration supports transient prompts in:
 
 - `zsh`
 - `fish`
-- `pwsh` / `powershell`
 - `bash` when used with `ble.sh` for the richer prompt features
 
 ## Secondary Prompt
@@ -78,7 +77,8 @@ error_line:
 
 ### Shell support
 
-This behavior is PowerShell-specific.
+No shell integration renders `valid_line`, `error_line` or `debug_prompt` at the moment: only the PowerShell
+integration did, and PowerShell is no longer supported. The keys are still accepted.
 
 ## Tooltips
 
@@ -119,7 +119,6 @@ Tooltips are supported by the current shell integrations for:
 
 - `zsh`
 - `fish`
-- `pwsh` / `powershell`
 
 ## Console Title
 
@@ -192,7 +191,7 @@ maps:
   host_name:
     gally: laptop
   shell_name:
-    pwsh: PowerShell
+    zsh: Z shell
 ```
 
 ## Shell Integration Flags
@@ -205,11 +204,6 @@ Enables FinalTerm-style shell integration sequences when the shell supports them
 
 Allows `bash` and `zsh` integrations to query cursor position so newline handling can be smarter.
 Use this only when you need it.
-
-### `patch_pwsh_bleed`
-
-Applies the PowerShell background-bleed workaround in supported contexts.
-Only relevant to PowerShell.
 
 ### `iterm_features`
 

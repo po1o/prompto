@@ -53,7 +53,6 @@
 | `async` | bool | enable async shell loading |
 | `shell_integration` | bool | enable shell integration sequences |
 | `cursor_padding` | bool | add one space between the left prompt and the cursor |
-| `patch_pwsh_bleed` | bool | PowerShell background-bleed workaround |
 | `enable_cursor_positioning` | bool | allow cursor position queries |
 
 A timed-out segment keeps the pending background and overrides only the foreground, so
@@ -159,11 +158,11 @@ cache:
 
 ```yaml
 palettes:
-  template: "{{ if eq .Shell \"pwsh\" }}windows{{ else }}unix{{ end }}"
+  template: "{{ if eq .Shell \"fish\" }}fish{{ else }}default{{ end }}"
   list:
-    unix:
+    default:
       fg: "#e6edf3"
-    windows:
+    fish:
       fg: "#ffffff"
 ```
 

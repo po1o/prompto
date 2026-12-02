@@ -108,16 +108,9 @@ func resolvePath(file string) string {
 
 // Init returns the command to initialize prompto for the shell.
 // It writes the init script to the appropriate location and returns
-// a source command or wrapper command depending on the shell.
-// For PWSH, it returns a wrapper command that re-invokes prompto.
+// a source command for the shell.
 func Init(env runtime.Environment, feats Features) string {
 	switch env.Flags().Shell {
-	case PWSH:
-		if !env.Flags().Eval {
-			return generateAndSourceScript(env, feats)
-		}
-
-		return recurseInitCommand(env)
 	case ZSH, BASH, FISH:
 		return generateAndSourceScript(env, feats)
 	default:
@@ -144,31 +137,6 @@ func Debug(env runtime.Environment, feats Features, startTime *time.Time) string
 	}
 
 	return printDebugInfo(env, startTime)
-}
-
-// recurseInitCommand returns a wrapper command that re-invokes prompto
-// with --print. This is used by PWSH which evals the script.
-func recurseInitCommand(env runtime.Environment) string {
-	executable, err := getExecutablePath(env)
-	if err != nil {
-		return noExe
-	}
-
-	var additionalParams string
-
-	if env.Flags().Strict {
-		additionalParams += " --strict"
-	}
-
-	if env.Flags().Eval {
-		additionalParams += " --eval"
-	}
-
-	config := quotePwshOrElvishStr(env.Flags().ConfigPath)
-	executable = quotePwshOrElvishStr(executable)
-
-	command := "(@(& %s init %s --config=%s --print%s) -join \"`n\") | Invoke-Expression"
-	return fmt.Sprintf(command, executable, env.Flags().Shell, config, additionalParams)
 }
 
 // generateAndSourceScript writes the init script to the cache and returns a source command.
@@ -204,10 +172,6 @@ func generateScript(env runtime.Environment, feats Features) string {
 	configPath := env.Flags().ConfigPath
 
 	switch env.Flags().Shell {
-	case PWSH:
-		executable = quotePwshOrElvishStr(executable)
-		configPath = quotePwshOrElvishStr(configPath)
-		script = pwshInit
 	case ZSH:
 		executable = QuotePosixStr(executable)
 		configPath = QuotePosixStr(configPath)
@@ -248,8 +212,6 @@ func sourceCommand(env runtime.Environment, scriptPath string, async bool) strin
 	}
 
 	switch env.Flags().Shell {
-	case PWSH:
-		return fmt.Sprintf("& %s", quotePwshOrElvishStr(scriptPath))
 	case ZSH, BASH:
 		return fmt.Sprintf("source %s", QuotePosixStr(scriptPath))
 	case FISH:
@@ -262,8 +224,6 @@ func sourceCommand(env runtime.Environment, scriptPath string, async bool) strin
 // sourceCommandAsync returns the async source command for supported shells.
 func sourceCommandAsync(shell, scriptPath string) string {
 	switch shell {
-	case PWSH:
-		return fmt.Sprintf("function prompt() { & %s }", quotePwshOrElvishStr(scriptPath))
 	case ZSH:
 		return fmt.Sprintf("precmd() { source %s }", QuotePosixStr(scriptPath))
 	case BASH:

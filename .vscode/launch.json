@@ -10,7 +10,7 @@
       "args": [
         "print",
         "primary",
-        "--shell=pwsh",
+        "--shell=zsh",
         "--terminal-width=200"
       ]
     },
@@ -24,7 +24,7 @@
         "print",
         "tooltip",
         "--command=git",
-        "--shell=pwsh"
+        "--shell=zsh"
       ]
     },
     {
@@ -36,7 +36,7 @@
       "args": [
         "print",
         "transient",
-        "--shell=pwsh",
+        "--shell=zsh",
         "--status=1"
       ]
     },

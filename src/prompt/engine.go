@@ -244,23 +244,6 @@ func (e *Engine) appendRightPromptLine(blockText string, length int, newline boo
 	return true
 }
 
-func (e *Engine) applyPowerShellBleedPatch() {
-	// when in PowerShell, we need to clear the line after the prompt
-	// to avoid the background being printed on the next line
-	// when at the end of the buffer.
-	// See https://github.com/po1o/prompto/issues/65
-	if e.Env.Shell() != shell.PWSH {
-		return
-	}
-
-	// only do this when enabled
-	if !e.Config.PatchPwshBleed {
-		return
-	}
-
-	e.write(terminal.ClearAfter())
-}
-
 func (e *Engine) setActiveSegment(segment *config.Segment) {
 	e.activeSegment = segment
 	terminal.Interactive = segment.Interactive
@@ -448,18 +431,9 @@ func New(flags *runtime.Flags) *Engine {
 	// Pre-allocate prompt builder capacity to reduce allocations during rendering
 	eng.prompt.Grow(512) // Start with 512 bytes capacity, will grow as needed
 
-	switch env.Shell() {
-	case shell.ELVISH:
+	if env.Shell() == shell.ELVISH {
 		// In Elvish, the behavior of wrapping at the end of a prompt line is inconsistent.
 		eng.rectifyTerminalWidth(-1)
-	case shell.PWSH:
-		// when in PowerShell, and force patching the bleed bug
-		// we need to reduce the terminal width by 1 so the last
-		// character isn't cut off by the ANSI escape sequences
-		// See https://github.com/po1o/prompto/issues/65
-		if cfg.PatchPwshBleed {
-			eng.rectifyTerminalWidth(-1)
-		}
 	}
 
 	return eng

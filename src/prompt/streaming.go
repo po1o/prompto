@@ -882,10 +882,6 @@ func (e *Engine) renderBlockWithText(block *config.Block, blockText string, leng
 		return false
 	}
 
-	defer func() {
-		e.applyPowerShellBleedPatch()
-	}()
-
 	switch block.Type {
 	case config.Prompt:
 		if block.Newline && !cancelNewline {

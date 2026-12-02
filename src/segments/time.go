@@ -91,7 +91,7 @@ func (t *Time) currentDateDisplay() (string, bool) {
 		return "%D{" + strftime + "}", true
 	case shell.BASH:
 		return "\\D{" + strftime + "}", true
-	case shell.FISH, shell.PWSH:
+	case shell.FISH:
 		return "__PROMPTO_CLOCK{" + strftime + "}__", true
 	default:
 		return "", false

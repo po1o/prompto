@@ -6,8 +6,6 @@ type Features uint
 
 const (
 	Jobs Features = 1 << iota
-	Azure
-	PoshGit
 	LineError
 	Tooltips
 	Transient
@@ -59,8 +57,6 @@ func (f Features) Lines(shell string) Lines {
 		var code Code
 
 		switch shell {
-		case PWSH:
-			code = feature.Pwsh()
 		case ZSH:
 			code = feature.Zsh()
 		case BASH:

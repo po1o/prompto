@@ -30,7 +30,7 @@ func (f Features) Fish() Code {
 		return "set --global _prompto_cursor_blink 1"
 	case VimCursorShape:
 		return "set --global _prompto_cursor_shape 1; _prompto_should_change_cursor; and _prompto_apply_cursor_shape"
-	case RPrompt, PoshGit, Azure, LineError, Jobs, CursorPositioning, Async:
+	case RPrompt, LineError, Jobs, CursorPositioning, Async:
 		fallthrough
 	default:
 		return ""

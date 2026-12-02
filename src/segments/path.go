@@ -13,7 +13,6 @@ import (
 	"github.com/po1o/prompto/src/runtime"
 	"github.com/po1o/prompto/src/runtime/path"
 	"github.com/po1o/prompto/src/segments/options"
-	"github.com/po1o/prompto/src/shell"
 	"github.com/po1o/prompto/src/template"
 	"github.com/po1o/prompto/src/text"
 )
@@ -175,9 +174,6 @@ func (pt *Path) setPaths() {
 	}
 
 	pt.pwd = pt.env.Pwd()
-	if pt.env.Shell() == shell.PWSH && len(pt.env.Flags().PSWD) != 0 {
-		pt.pwd = pt.env.Flags().PSWD
-	}
 
 	if pt.pwd == "" {
 		return
@@ -235,8 +231,8 @@ func (pt *Path) setStyle() {
 	if pt.relative == "" {
 		root := pt.root
 
-		// Only append a separator to a non-filesystem PSDrive root or a Windows drive root.
-		if (len(pt.env.Flags().PSWD) != 0 || pt.windowsPath) && strings.HasSuffix(root, ":") {
+		// Only append a separator to a Windows drive root.
+		if pt.windowsPath && strings.HasSuffix(root, ":") {
 			root += pt.getFolderSeparator()
 		}
 

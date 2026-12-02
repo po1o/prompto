@@ -37,14 +37,6 @@ When editing Markdown (`*.md`, `*.mdx`):
   `task markdown-lint` (or `npx -y markdownlint-cli2@0.23.1 '**/*.md'`).
 - Config: `.markdownlint-cli2.yaml` (line length 120; MD013 disabled for tables; MD060 disabled).
 
-## PowerShell
-
-When editing PowerShell files (`*.ps1`, `*.psm1`, `*.psd1`):
-
-- Read `.github/instructions/powershell.md` and announce once per task that you are following it.
-- Follow PowerShell best practices for naming, formatting, and error handling.
-- Include comment-based help for public functions and ensure proper parameter validation.
-
 ## Commit and Pull Request Guidelines
 
 - Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/#summary) for PR titles and commit messages.

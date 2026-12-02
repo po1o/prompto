@@ -69,7 +69,6 @@ type Flags struct {
 	Type           string
 	PipeStatus     string
 	ConfigPath     string
-	PSWD           string
 	Shell          string
 	ShellVersion   string
 	Command        string

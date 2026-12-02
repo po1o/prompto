@@ -45,7 +45,6 @@ That is the better path for oh-my-posh users.
 | --- | --- | --- |
 | `zsh` | supported | fully tested on macOS and Linux |
 | `fish` | supported | not fully tested yet |
-| `powershell` / `pwsh` | supported | not fully tested yet |
 | `bash` | partial | limited by shell behavior and may be dropped |
 
 ## Documentation

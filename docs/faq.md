@@ -48,26 +48,10 @@ Set this before shell initialization:
 export VIRTUAL_ENV_DISABLE_PROMPT=1
 ```
 
-PowerShell:
-
-```powershell
-$env:VIRTUAL_ENV_DISABLE_PROMPT = 1
-```
-
 ## Right Prompt or Transient Prompt Does Not Behave as Expected in bash
 
 For `bash`, richer prompt behavior such as right prompt and transient prompt depends on `ble.sh`.
 Without it, keep expectations to a conventional left prompt.
-
-## PowerShell Prompt Rendering Looks Wrong After Replacing the Binary
-
-Check these first:
-
-- terminal encoding
-- execution policy fallback
-- PowerShell profile load order
-
-If needed, switch init to the `--eval` form documented in [Shell initialization](./shell-init.md).
 
 ## I Want to Render a Preview of the Current Config
 

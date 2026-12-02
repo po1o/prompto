@@ -4,7 +4,6 @@ import (
 	libmaps "maps"
 	"slices"
 	"strconv"
-	"strings"
 	"time"
 
 	"github.com/po1o/prompto/src/cache"
@@ -12,7 +11,6 @@ import (
 	"github.com/po1o/prompto/src/log"
 	"github.com/po1o/prompto/src/maps"
 	"github.com/po1o/prompto/src/runtime"
-	"github.com/po1o/prompto/src/segments"
 	"github.com/po1o/prompto/src/shell"
 	"github.com/po1o/prompto/src/template"
 	"github.com/po1o/prompto/src/terminal"
@@ -75,7 +73,6 @@ type Config struct {
 	HasTransient            bool `yaml:"-"`
 	ShellIntegration        bool `yaml:"shell_integration,omitempty"`
 	CursorPadding           bool `yaml:"cursor_padding,omitempty"`
-	PatchPwshBleed          bool `yaml:"patch_pwsh_bleed,omitempty"`
 	EnableCursorPositioning bool `yaml:"enable_cursor_positioning,omitempty"`
 	HasSecondary            bool `yaml:"-"`
 }
@@ -114,7 +111,7 @@ func (cfg *Config) getPalette() color.Palette {
 func (cfg *Config) Features(env runtime.Environment, daemon bool) shell.Features {
 	var feats shell.Features
 
-	asyncShells := []string{shell.BASH, shell.ZSH, shell.FISH, shell.PWSH}
+	asyncShells := []string{shell.BASH, shell.ZSH, shell.FISH}
 
 	if cfg.Async && slices.Contains(asyncShells, env.Shell()) {
 		log.Debug("async enabled")
@@ -164,26 +161,6 @@ func (cfg *Config) Features(env runtime.Environment, daemon bool) shell.Features
 
 	if cfg.Layout != nil && len(cfg.Layout.RPrompt) > 0 {
 		feats |= shell.RPrompt
-	}
-
-	if cfg.Layout != nil {
-		for _, segment := range cfg.Layout.Segments {
-			if segment.Type == AZ {
-				source := segment.Options.String(segments.Source, segments.FirstMatch)
-				if strings.Contains(source, segments.Pwsh) {
-					log.Debug("azure enabled")
-					feats |= shell.Azure
-				}
-			}
-
-			if segment.Type == GIT {
-				source := segment.Options.String(segments.Source, segments.Cli)
-				if source == segments.Pwsh {
-					log.Debug("posh-git enabled")
-					feats |= shell.PoshGit
-				}
-			}
-		}
 	}
 
 	if cfg.VimMode != nil {

@@ -29,7 +29,7 @@ func (f Features) Zsh() Code {
 		return "_prompto_cursor_blink=1"
 	case VimCursorShape:
 		return "_prompto_cursor_shape=1; _prompto_should_change_cursor && _prompto_apply_cursor_shape"
-	case PromptMark, RPrompt, PoshGit, Azure, LineError, Jobs, Async:
+	case PromptMark, RPrompt, LineError, Jobs, Async:
 		fallthrough
 	default:
 		return ""
