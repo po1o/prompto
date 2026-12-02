@@ -34,15 +34,20 @@ jobs:
           configFile: .commitlintrc.cjs
 
       # Squash merges use the PR title as the commit subject, so it must be
-      # conventional too. Lint it with the SAME .commitlintrc.cjs via pure npx
-      # (NODE_PATH so commitlint resolves the extended preset — see the
-      # commit-lint task). PR_TITLE via env, not ${{…}} inline, to avoid injection.
+      # conventional too. Lint it with the SAME .commitlintrc.cjs.
+      # commitlint comes from .github/commitlint/package-lock.json: `npm ci`
+      # installs exactly the locked tree (every transitive dep pinned by
+      # integrity hash) and --ignore-scripts blocks install hooks, the vector npm
+      # worms use. A floating `npx pkg@19` would resolve fresh versions each run.
+      # NODE_PATH lets commitlint resolve the extended preset from that tree.
+      # PR_TITLE via env, not ${{…}} inline, to avoid injection.
+      - name: Install pinned commitlint
+        env:
+          npm_config_loglevel: error   # hush npm's transitive-dep deprecation warnings
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix .github/commitlint
       - name: Validate PR title
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
-          npm_config_loglevel: error   # hush npm's transitive-dep deprecation warnings
+          NODE_PATH: .github/commitlint/node_modules
         run: |
-          printf '%s\n' "$PR_TITLE" | npx -y \
-            --package @commitlint/cli@19 \
-            --package @commitlint/config-conventional@19 \
-            -- sh -c 'NODE_PATH="$(dirname "$(dirname "$(command -v commitlint)")")" commitlint --config .commitlintrc.cjs --verbose'
+          printf '%s\n' "$PR_TITLE" | .github/commitlint/node_modules/.bin/commitlint --config .commitlintrc.cjs --verbose

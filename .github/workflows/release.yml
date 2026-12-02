@@ -11,8 +11,9 @@ on:
         required: false
         type: string
 
+# Default for every job: read only. The release job widens it below.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -20,6 +21,10 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write     # create the GitHub release and upload assets
+      id-token: write     # OIDC token for the Sigstore signing certificate
+      attestations: write # store the provenance attestation
     outputs:
       version: ${{ steps.version.outputs.value }}
     steps:
@@ -75,9 +80,20 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # Signed SLSA build provenance for every binary listed in checksums.txt:
+      # it ties each file's digest to this repo, this workflow and this commit.
+      # Verify a download with:
+      #   gh attestation verify prompto-linux-amd64 --repo po1o/prompto
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: src/dist/checksums.txt
+
   notify-homebrew:
     runs-on: ubuntu-latest
     needs: release
+    # The dispatch uses HOMEBREW_TAP_TOKEN; the GITHUB_TOKEN needs nothing.
+    permissions: {}
     steps:
       - name: Notify tap repository
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3

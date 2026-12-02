@@ -55,8 +55,10 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+# Checkout and push both use the App token, so the GITHUB_TOKEN only needs read
+# (on Dependabot PRs it is forced read-only anyway).
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   tidy:

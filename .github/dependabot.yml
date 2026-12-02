@@ -1,5 +1,12 @@
 version: 2
-# Version updates: daily grouped PRs for github-actions and gomod pins.
+# Version updates: daily grouped PRs for github-actions, gomod and the npm
+# lockfile that pins commitlint.
+#
+# Cooldown: a release must be this many days old before Dependabot proposes it.
+# Hijacked-maintainer releases (tj-actions, Shai-Hulud, wfx-loot, …) are usually
+# caught and yanked within a few days, and Dependabot PRs auto-merge
+# (dependabot_automerge.yml), so the cooldown is the window in which a poisoned
+# release gets found before it can land here. Security updates ignore cooldown.
 updates:
 
   - package-ecosystem: "github-actions"
@@ -7,6 +14,8 @@ updates:
     target-branch: "main"
     schedule:
       interval: "daily"
+    cooldown:
+      default-days: 7
     groups:
       all:
         patterns:
@@ -21,6 +30,8 @@ updates:
     target-branch: "main"
     schedule:
       interval: "daily"
+    cooldown:
+      default-days: 7
     groups:
       minor-patch:
         patterns:
@@ -28,3 +39,15 @@ updates:
         update-types:
         - "minor"
         - "patch"
+
+  - package-ecosystem: "npm"
+    directory: "/.github/commitlint"
+    target-branch: "main"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      commitlint:
+        patterns:
+        - "*"

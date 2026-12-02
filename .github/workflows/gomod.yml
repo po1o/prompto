@@ -6,6 +6,11 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+# Least privilege: read the code, nothing else. The repo default token is
+# read-only too, but declaring it keeps the workflow safe if that ever changes.
+permissions:
+  contents: read
+
 jobs:
   go-mod:
     name: tidy-check

@@ -71,9 +71,11 @@ go mod tidy
 From the repo root (not `src/`):
 
 ```bash
-task markdown-lint       # npx -y markdownlint-cli2@<MDLINT_VERSION> '**/*.md'
+task markdown-lint       # markdownlint-cli2 from the locked .github/node-tools tree
 ```
 
 Rules live in `.markdownlint-cli2.yaml` at the repo root. The cli2 version is
-pinned in `Taskfile.yml` (`MDLINT_VERSION`) and `.github/workflows/markdown.yml`
-— bump them together.
+pinned in `.github/node-tools/package-lock.json` (installed with
+`npm ci --ignore-scripts`). CI uses the version bundled in the
+`markdownlint-cli2-action` pinned in `.github/workflows/markdown.yml`; keep the
+two on the same release.
