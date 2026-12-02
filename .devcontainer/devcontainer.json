@@ -13,9 +13,6 @@
       "TZ": "UTC",
       // Use one of the "TZ database name" entries from:
       // https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-
-      //Powershell version
-      "PS_VERSION": "7.5.4"
     }
   },
   "runArgs": [
@@ -49,15 +46,10 @@
           "tmux": {
             "path": "tmux",
             "icon": "terminal-tmux"
-          },
-          "pwsh": {
-            "path": "pwsh",
-            "icon": "terminal-powershell"
           }
         },
-        "terminal.integrated.defaultProfile.linux": "pwsh",
-        "terminal.integrated.defaultProfile.windows": "PowerShell",
-        "terminal.integrated.defaultProfile.osx": "pwsh",
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "terminal.integrated.defaultProfile.osx": "zsh",
         "terminal.integrated.shellIntegration.enabled": false,
         "tasks.statusbar.default.hide": true
       },
@@ -66,7 +58,6 @@
         "davidanson.vscode-markdownlint",
         "github.vscode-pull-request-github",
         "golang.go",
-        "ms-vscode.powershell",
         "redhat.vscode-yaml",
         "yzhang.markdown-all-in-one"
       ]
