@@ -41,7 +41,7 @@ updates:
         - "patch"
 
   - package-ecosystem: "npm"
-    directory: "/.github/commitlint"
+    directory: "/.github/node-tools"
     target-branch: "main"
     schedule:
       interval: "weekly"

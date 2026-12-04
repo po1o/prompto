@@ -35,7 +35,7 @@ jobs:
 
       # Squash merges use the PR title as the commit subject, so it must be
       # conventional too. Lint it with the SAME .commitlintrc.cjs.
-      # commitlint comes from .github/commitlint/package-lock.json: `npm ci`
+      # commitlint comes from .github/node-tools/package-lock.json: `npm ci`
       # installs exactly the locked tree (every transitive dep pinned by
       # integrity hash) and --ignore-scripts blocks install hooks, the vector npm
       # worms use. A floating `npx pkg@19` would resolve fresh versions each run.
@@ -44,10 +44,10 @@ jobs:
       - name: Install pinned commitlint
         env:
           npm_config_loglevel: error   # hush npm's transitive-dep deprecation warnings
-        run: npm ci --ignore-scripts --no-audit --no-fund --prefix .github/commitlint
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix .github/node-tools
       - name: Validate PR title
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
-          NODE_PATH: .github/commitlint/node_modules
+          NODE_PATH: .github/node-tools/node_modules
         run: |
-          printf '%s\n' "$PR_TITLE" | .github/commitlint/node_modules/.bin/commitlint --config .commitlintrc.cjs --verbose
+          printf '%s\n' "$PR_TITLE" | .github/node-tools/node_modules/.bin/commitlint --config .commitlintrc.cjs --verbose
