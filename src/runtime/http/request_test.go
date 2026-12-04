@@ -10,6 +10,10 @@ import (
 	testify_ "github.com/stretchr/testify/mock"
 )
 
+type data struct {
+	Hello string `json:"hello"`
+}
+
 type MockedEnvironment struct {
 	testify_.Mock
 }

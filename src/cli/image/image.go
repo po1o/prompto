@@ -402,7 +402,7 @@ func (ir *Renderer) cleanContent() {
 	ir.AnsiString = strings.ReplaceAll(ir.AnsiString, saveCursorAnsi, ir.Cursor)
 
 	// add watermarks
-	ir.AnsiString += "\n\n\x1b[1mprompto.dev\x1b[22m"
+	ir.AnsiString += "\n\n\x1b[1mgithub.com/po1o/prompto\x1b[22m"
 	if len(ir.Author) > 0 {
 		createdBy := fmt.Sprintf(" by \x1b[1m%s\x1b[22m", ir.Author)
 		ir.AnsiString += createdBy

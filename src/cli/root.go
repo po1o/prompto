@@ -30,7 +30,7 @@ var RootCmd = &cobra.Command{
 	Long: `prompto is a cross platform tool to render your prompt.
 It can use the same configuration everywhere to offer a consistent
 experience, regardless of where you are. For a detailed guide
-on getting started, have a look at the docs at https://prompto.dev`,
+on getting started, have a look at the docs at https://github.com/po1o/prompto/tree/main/docs`,
 	Run: func(cmd *cobra.Command, args []string) {
 		if printVersion {
 			fmt.Println(build.Version)

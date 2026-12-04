@@ -34,7 +34,8 @@ When editing Markdown (`*.md`, `*.mdx`):
 - Read `.github/instructions/markdown.md` and announce once per task that you are following it.
 - Use proper headings (`##`, `###`), fenced code blocks with language, and keep lines within the configured limit.
 - Lint locally from the **repo root** (not `src/`):
-  `task markdown-lint` (or `npx -y markdownlint-cli2@0.23.1 '**/*.md'`).
+  `task markdown-lint` (installs the locked `.github/node-tools` tree with `npm ci --ignore-scripts`).
+  Never run tools with bare `npx pkg@ver`: it resolves transitive dependencies fresh on every run.
 - Config: `.markdownlint-cli2.yaml` (line length 120; MD013 disabled for tables; MD060 disabled).
 
 ## PowerShell

@@ -271,3 +271,6 @@ coverage.*
 go.work
 go.work.sum
 /.worktrees/
+
+# go-task checksum cache
+.task/

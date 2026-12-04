@@ -9,17 +9,9 @@ vars:
   # Output path for the built binary, relative to src/. Override with:
   #   task build OUTPUT=/some/where/prompto
   OUTPUT: '{{.OUTPUT | default "../bin/prompto"}}'
-  # markdownlint-cli2 version — keep in sync with .github/workflows/markdown.yml.
-  MDLINT_VERSION: 0.23.1
-  # commitlint major version used by the `commit-lint` task (Node tooling).
-  COMMITLINT_VERSION: 19
-  # Numeric App ID of the GitHub App that arms Dependabot auto-merge (same App as
-  # dependabot_tidy.yml), used as a ruleset bypass actor so only Dependabot's PRs
-  # skip the required review. `setup:branch-protection` reads it from the repo's
-  # Actions *variable* TIDY_APP_ID (`gh variable set TIDY_APP_ID --body …`) — it
-  # is not a secret, and a local task can't read Dependabot secrets anyway. This
-  # var is just an optional override: `task setup TIDY_APP_ID=…`.
-  TIDY_APP_ID: '{{.TIDY_APP_ID | default ""}}'
+  # Node dev tools (commitlint, markdownlint-cli2) are pinned, transitive deps
+  # included, by .github/node-tools/package-lock.json. CI installs the same tree.
+  NODE_TOOLS: .github/node-tools
 
 tasks:
   default:
@@ -198,36 +190,45 @@ tasks:
         fi
         echo "go.mod / go.sum are tidy"
 
+  node-tools:
+    # Installs the locked Node tool tree into .github/node-tools/node_modules.
+    # `npm ci` installs exactly what package-lock.json pins (integrity-checked)
+    # and --ignore-scripts blocks install hooks, the vector npm worms use to run
+    # on developer machines. Skipped while the lockfile is unchanged.
+    desc: Install the pinned Node dev tools (commitlint, markdownlint-cli2)
+    internal: true
+    silent: true
+    dir: '{{.NODE_TOOLS}}'
+    env:
+      npm_config_loglevel: error   # hush npm's transitive-dep deprecation warnings
+    sources:
+      - package-lock.json
+    generates:
+      - node_modules/.package-lock.json
+    cmds:
+      - npm ci --ignore-scripts --no-audit --no-fund
+
   markdown-lint:
     desc: Lint Markdown files (runs from the repo root)
+    deps: [node-tools]
     cmds:
-      - npx -y markdownlint-cli2@{{.MDLINT_VERSION}} '**/*.md'
+      - '{{.NODE_TOOLS}}/node_modules/.bin/markdownlint-cli2 "**/*.md"'
 
   commit-lint:
-    # Pure npx — nothing is installed in the repo. The catch: commitlint resolves
-    # `extends: @commitlint/config-conventional` from the CURRENT DIRECTORY, not
-    # from where its binary lives, so it can't see the preset npx installed in its
-    # own cache. Fix: npx puts <cache>/node_modules/.bin on PATH for the spawned
-    # command, so inside `sh -c` we derive that node_modules from the resolved
-    # `commitlint` path and hand it to commitlint via NODE_PATH. npx caches by
-    # package set, so repeat runs don't reinstall.
+    # commitlint resolves `extends: @commitlint/config-conventional` from the
+    # CURRENT DIRECTORY, not from where its binary lives, so NODE_PATH points it
+    # at the locked tree. Same invocation as .github/workflows/commits.yml.
     # By default lints the most recent commit; override the source, e.g.:
     #   task commit-lint SOURCE='--from origin/main --to HEAD'
     #   task commit-lint SOURCE='--edit .git/COMMIT_EDITMSG'
     desc: Lint commit messages against .commitlintrc.cjs (Conventional Commits)
     silent: true
-    env:
-      npm_config_loglevel: error   # hush npm's transitive-dep deprecation warnings
+    deps: [node-tools]
     vars:
       SOURCE: '{{.SOURCE | default "--last"}}'
     cmds:
-      - >-
-        npx -y
-        --package @commitlint/cli@{{.COMMITLINT_VERSION}}
-        --package @commitlint/config-conventional@{{.COMMITLINT_VERSION}}
-        --
-        sh -c 'NODE_PATH="$(dirname "$(dirname "$(command -v commitlint)")")"
-        commitlint --config .commitlintrc.cjs {{.SOURCE}} --verbose'
+      # NODE_PATH is set inline: go-task lets an inherited OS value win over `env:`.
+      - NODE_PATH='{{.ROOT_DIR}}/{{.NODE_TOOLS}}/node_modules' {{.NODE_TOOLS}}/node_modules/.bin/commitlint --config .commitlintrc.cjs {{.SOURCE}} --verbose
 
   # Aggregate task: everything CI enforces on Go code. Run this before pushing.
   test:
@@ -242,9 +243,10 @@ tasks:
 
   # ── Project bootstrap: one-time setup for a repo cloned from this template ────
   setup:
-    desc: One-time setup for a new project (protect the default branch, set merge settings)
+    desc: One-time setup for a new project (protect the default branch and release tags, set merge settings)
     cmds:
       - task: setup:branch-protection
+      - task: setup:tag-protection
       - task: setup:merge-settings
 
   setup:branch-protection:
@@ -256,12 +258,14 @@ tasks:
     # Requires the GitHub CLI authenticated with admin on the repo.
     #
     # Policy: a PR is required (no direct pushes), 1 approving review, the four CI
-    # checks must pass, plus no force-push and no branch deletion. Two bypass
-    # actors skip the review: repository admins (you — also your force-merge
-    # escape hatch) and the auto-merge GitHub App (TIDY_APP_ID), so only
-    # Dependabot's PRs auto-merge without a human review. Everyone else needs one.
-    # Not-yet-seen check contexts are accepted as "Expected".
-    desc: 'Create/update the "protected" ruleset (PR + CI checks + 1 review, App/admin bypass)'
+    # checks must pass, plus no force-push and no branch deletion. Repository
+    # admins are the only bypass actor (your force-merge escape hatch).
+    # Dependabot PRs get their review from the auto-merge GitHub App, which
+    # approves them in dependabot_automerge.yml. The App is deliberately NOT a
+    # bypass actor: native auto-merge never applies bypass anyway, and a bypass
+    # would let anyone holding the App key push straight to the default branch,
+    # skipping CI. Not-yet-seen check contexts are accepted as "Expected".
+    desc: 'Create/update the "protected" ruleset (PR + CI checks + 1 review, admin bypass)'
     vars:
       REPO:
         sh: gh repo view --json nameWithOwner -q .nameWithOwner
@@ -269,19 +273,6 @@ tasks:
       - |
         set -euo pipefail
         repo="{{.REPO}}"; name="protected"
-        # Numeric App ID of the auto-merge App — a ruleset bypass actor for the
-        # review rule (everyone else needs 1 approving review). Read from the
-        # repo's Actions *variable* store; a TIDY_APP_ID= task arg overrides it.
-        app_id="{{.TIDY_APP_ID}}"
-        if [ -z "$app_id" ]; then
-          app_id=$(gh api "repos/${repo}/actions/variables/TIDY_APP_ID" --jq '.value' 2>/dev/null || true)
-        fi
-        if ! printf '%s' "$app_id" | grep -qE '^[0-9]+$'; then
-          echo "ERROR: TIDY_APP_ID (numeric App ID of the auto-merge App) not found." >&2
-          echo "  Store it as a repo variable:  gh variable set TIDY_APP_ID --repo ${repo} --body 123456" >&2
-          echo "  (or pass it once:  task setup TIDY_APP_ID=123456)" >&2
-          exit 1
-        fi
         # A failure listing rulesets almost always means the repo can't use them:
         # a private repo on a free plan must be public or on GitHub Pro/Team.
         if ! ids=$(gh api "repos/${repo}/rulesets" --jq ".[] | select(.name==\"${name}\") | .id" 2>&1); then
@@ -298,8 +289,7 @@ tasks:
           "target": "branch",
           "enforcement": "active",
           "bypass_actors": [
-            {"actor_id": 5, "actor_type": "RepositoryRole", "bypass_mode": "always"},
-            {"actor_id": ${app_id}, "actor_type": "Integration", "bypass_mode": "always"}
+            {"actor_id": 5, "actor_type": "RepositoryRole", "bypass_mode": "always"}
           ],
           "conditions": {"ref_name": {"include": ["~DEFAULT_BRANCH"], "exclude": []}},
           "rules": [
@@ -323,6 +313,41 @@ tasks:
                 {"context": "check"}
               ]
             }}
+          ]
+        }
+        JSON
+
+  setup:tag-protection:
+    # Creates (or updates in place) a "release-tags" tag ruleset on v*. A v* tag
+    # push runs release.yml, which publishes binaries with a contents:write token
+    # and notifies the Homebrew tap. Without this rule, anything that can push to
+    # the repo can cut a release: a write-scoped token, a leaked PAT, or the
+    # auto-merge App (it has Contents: write and its key is exposed to Dependabot
+    # runs). With it, only repository admins can create, move, or delete v* tags.
+    desc: 'Create/update the "release-tags" ruleset (only admins create/move/delete v* tags)'
+    vars:
+      REPO:
+        sh: gh repo view --json nameWithOwner -q .nameWithOwner
+    cmds:
+      - |
+        set -euo pipefail
+        repo="{{.REPO}}"; name="release-tags"
+        id=$(gh api "repos/${repo}/rulesets" --jq ".[] | select(.name==\"${name}\") | .id" | head -n1)
+        if [ -n "$id" ]; then method=PUT; url="repos/${repo}/rulesets/${id}"; echo "Updating ruleset ${name} (#${id}) on ${repo}"; else method=POST; url="repos/${repo}/rulesets"; echo "Creating ruleset ${name} on ${repo}"; fi
+        gh api --method "$method" "$url" --silent --input - <<JSON
+        {
+          "name": "${name}",
+          "target": "tag",
+          "enforcement": "active",
+          "bypass_actors": [
+            {"actor_id": 5, "actor_type": "RepositoryRole", "bypass_mode": "always"}
+          ],
+          "conditions": {"ref_name": {"include": ["refs/tags/v*"], "exclude": []}},
+          "rules": [
+            {"type": "creation"},
+            {"type": "update"},
+            {"type": "deletion"},
+            {"type": "non_fast_forward"}
           ]
         }
         JSON
@@ -365,8 +390,7 @@ tasks:
     # repo; export them from your shell / a local (gitignored) env file:
     #   OP_CLIENT_ID_REF    op:// path to the App Client ID
     #   OP_PRIVATE_KEY_REF  op:// path to the App private key (.pem)
-    #   OP_APP_ID_REF       op:// path to the numeric App ID
-    desc: 'Push App creds from 1Password → Dependabot secrets + TIDY_APP_ID variable'
+    desc: 'Push App creds from 1Password → Dependabot secrets'
     vars:
       REPO:
         sh: gh repo view --json nameWithOwner -q .nameWithOwner
@@ -376,7 +400,6 @@ tasks:
         command -v op >/dev/null || { echo "1Password CLI (op) not found on PATH" >&2; exit 1; }
         : "${OP_CLIENT_ID_REF:?export OP_CLIENT_ID_REF=op://Vault/Item/field}"
         : "${OP_PRIVATE_KEY_REF:?export OP_PRIVATE_KEY_REF=op://Vault/Item/field}"
-        : "${OP_APP_ID_REF:?export OP_APP_ID_REF=op://Vault/Item/field}"
         repo="{{.REPO}}"
         # Single-line values: strip any trailing newline in-pipe (never in args).
         echo "→ Dependabot secret TIDY_APP_CLIENT_ID"
@@ -384,6 +407,4 @@ tasks:
         # Private key is multi-line — pipe it through untouched.
         echo "→ Dependabot secret TIDY_APP_PRIVATE_KEY"
         op read "$OP_PRIVATE_KEY_REF" | gh secret set TIDY_APP_PRIVATE_KEY --app dependabot --repo "$repo"
-        echo "→ Actions variable TIDY_APP_ID"
-        op read "$OP_APP_ID_REF"      | tr -d '\r\n' | gh variable set TIDY_APP_ID --repo "$repo"
         echo "✓ pushed — values stayed in-pipe (no disk, args, env, or history)"

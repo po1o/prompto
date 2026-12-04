@@ -1,10 +1,10 @@
 blank_issues_enabled: false
 contact_links:
   - name: Prompto FAQ
-    url: https://prompto.dev/docs/faq
+    url: https://github.com/po1o/prompto/blob/main/docs/faq.md
     about: Please find common issues here.
   - name: Prompto Docs
-    url: https://prompto.dev/docs
+    url: https://github.com/po1o/prompto/blob/main/docs/README.md
     about: RTFM
   - name: Prompto Q&A
     url: https://github.com/po1o/prompto/discussions

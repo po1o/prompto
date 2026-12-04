@@ -1,24 +1,28 @@
 name: Dependabot Auto-Merge
 
-# Arms GitHub's native auto-merge for Dependabot PRs, so a patch/minor bump
-# merges itself once the required checks are green (majors are left for a manual
-# look). The merge is armed with a short-lived token minted from the auto-merge
-# GitHub App — NOT the default GITHUB_TOKEN. That is deliberate: the ruleset
-# requires 1 review for everyone, and only the App is a bypass actor, so only
-# Dependabot's PRs skip the review. github-actions is not a bypass actor, so no
-# ordinary GITHUB_TOKEN workflow can merge without a review.
+# Approves Dependabot PRs and arms GitHub's native auto-merge, so a patch/minor
+# bump merges itself once the required checks are green (majors are left for a
+# manual look). Both calls use a short-lived token minted from the auto-merge
+# GitHub App, NOT the default GITHUB_TOKEN.
+#
+# Why the App approves instead of bypassing: the ruleset requires 1 approving
+# review, and native auto-merge always waits for it, even when the actor that
+# armed it is a ruleset bypass actor (bypass only applies to a direct, immediate
+# merge). The App's approval counts because it has write access, and the
+# required status checks still gate the merge. The App is deliberately not a
+# bypass actor: that would let anyone holding its key push straight to main.
 #
 # The App key lives in the *Dependabot* secret store, which GitHub exposes only
-# to Dependabot-triggered runs — so a human PR (even a write collaborator's)
-# cannot mint this token and cannot use the bypass. Reuses the same App and
-# secrets as dependabot_tidy.yml; the App needs Pull requests: write (plus the
-# Contents: write it already has).
+# to Dependabot-triggered runs, so a human PR (even a write collaborator's)
+# cannot mint this token and cannot get the App's approval. Reuses the same App
+# and secrets as dependabot_tidy.yml; the App needs Pull requests: write (plus
+# the Contents: write it already has).
 #
-# Requires "Allow auto-merge" ON (`task setup` enables it) and the App's numeric
-# App ID set as a ruleset bypass actor (`task setup:branch-protection`).
+# Requires "Allow auto-merge" ON (`task setup` enables it).
 #
-# Security: this job runs no dependency code — only `gh pr merge` against the
-# API. It also runs ONLY for Dependabot's own PRs.
+# Security: this job runs no dependency code, only `gh pr review` / `gh pr merge`
+# against the API. It also runs ONLY for Dependabot's own PRs. New releases only
+# reach it after Dependabot's 7-day cooldown (.github/dependabot.yml).
 
 on:
   pull_request:
@@ -46,10 +50,14 @@ jobs:
           github-token: ${{ steps.app-token.outputs.token }}
       # Patch and minor bumps auto-merge; majors are left open for a manual look.
       # For a grouped PR, fetch-metadata reports the highest bump in the group, so
-      # a group containing any major is excluded too.
-      - name: Enable auto-merge for non-major Dependabot PRs
+      # a group containing any major is excluded too. The approval is re-submitted
+      # on every push (synchronize), so it always covers the latest commit,
+      # including the go mod tidy commit pushed by dependabot_tidy.yml.
+      - name: Approve and enable auto-merge for non-major Dependabot PRs
         if: steps.meta.outputs.update-type != 'version-update:semver-major'
-        run: gh pr merge --auto --squash "$PR_URL"
+        run: |
+          gh pr review --approve --body "Auto-approved: non-major Dependabot update." "$PR_URL"
+          gh pr merge --auto --squash "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ steps.app-token.outputs.token }}

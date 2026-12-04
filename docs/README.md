@@ -5,12 +5,6 @@
 This repository keeps the user documentation directly in `docs/`.
 These Markdown files are the source of truth for this fork.
 
-## Placeholder Notice
-
-Any remaining `prompto.dev` links in older upstream text are legacy placeholders.
-Do not treat them as working documentation for this fork.
-Use the Markdown files in this repository instead.
-
 ## Start Here
 
 - [Installation](./installation.md): install a binary or build from source.

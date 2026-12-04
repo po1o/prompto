@@ -185,8 +185,6 @@ const (
 	SPOTIFY SegmentType = "spotify"
 	// STATUS writes the last know command status
 	STATUS SegmentType = "status"
-	// STRAVA is a sports activity tracker
-	STRAVA SegmentType = "strava"
 	// Svelte segment
 	SVELTE SegmentType = "svelte"
 	// Subversion segment
@@ -221,8 +219,6 @@ const (
 	VALA SegmentType = "vala"
 	// WAKATIME writes tracked time spend in dev editors
 	WAKATIME SegmentType = "wakatime"
-	// WITHINGS queries the Withings API.
-	WITHINGS SegmentType = "withings"
 	// XMAKE write the xmake version if xmake.lua is present
 	XMAKE SegmentType = "xmake"
 	// yarn version
@@ -317,7 +313,6 @@ var Segments = map[SegmentType]func() SegmentWriter{
 	SITECORE:        func() SegmentWriter { return &segments.Sitecore{} },
 	SPOTIFY:         func() SegmentWriter { return &segments.Spotify{} },
 	STATUS:          func() SegmentWriter { return &segments.Status{} },
-	STRAVA:          func() SegmentWriter { return &segments.Strava{} },
 	SVELTE:          func() SegmentWriter { return &segments.Svelte{} },
 	SVN:             func() SegmentWriter { return &segments.Svn{} },
 	SWIFT:           func() SegmentWriter { return &segments.Swift{} },
@@ -335,7 +330,6 @@ var Segments = map[SegmentType]func() SegmentWriter{
 	V:               func() SegmentWriter { return &segments.V{} },
 	VALA:            func() SegmentWriter { return &segments.Vala{} },
 	WAKATIME:        func() SegmentWriter { return &segments.Wakatime{} },
-	WITHINGS:        func() SegmentWriter { return &segments.Withings{} },
 	XMAKE:           func() SegmentWriter { return &segments.XMake{} },
 	YARN:            func() SegmentWriter { return &segments.Yarn{} },
 	YTM:             func() SegmentWriter { return &segments.Ytm{} },

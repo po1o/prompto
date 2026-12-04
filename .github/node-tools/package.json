@@ -1,0 +1,10 @@
+{
+  "name": "prompto-node-tools",
+  "private": true,
+  "description": "Pinned Node dev tools (commitlint, markdownlint-cli2) for CI and go-task. Install with `npm ci --ignore-scripts`.",
+  "devDependencies": {
+    "@commitlint/cli": "19.8.1",
+    "@commitlint/config-conventional": "19.8.1",
+    "markdownlint-cli2": "0.24.2"
+  }
+}

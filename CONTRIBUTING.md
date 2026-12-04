@@ -74,8 +74,8 @@ go test "./..."
 
 [themes-discussion]: [https://github.com/po1o/prompto/discussions/categories/themes]
 [discord-link]: [https://discord.com/channels/1023597603331526656/1055533233309233252]
-[docs]: <https://prompto.dev/docs>
-[guide]: <https://prompto.dev/docs/contributing/started>
+[docs]: <https://github.com/po1o/prompto/blob/main/docs/README.md>
+[guide]: <https://github.com/po1o/prompto/blob/main/CONTRIBUTING.md>
 [cc]: <https://www.conventionalcommits.org/en/v1.0.0/#summary>
 [cc-types]: <https://github.com/po1o/prompto/blob/main/.commitlintrc.yml#L23-L33>
 [codespaces-badge]: <https://github.com/codespaces/badge.svg>

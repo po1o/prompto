@@ -206,8 +206,8 @@ palettes:
 
 ### Web, APIs, and online services
 
-`brewfather`, `carbonintensity`, `http`, `ipify`, `nba`, `nightscout`, `owm`, `spotify`, `strava`, `todoist`,
-`wakatime`, `withings`, `ytm`, `lastfm`
+`brewfather`, `carbonintensity`, `http`, `ipify`, `nba`, `nightscout`, `owm`, `spotify`, `todoist`,
+`wakatime`, `ytm`, `lastfm`
 
 ## Common Parser Errors
 

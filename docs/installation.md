@@ -16,6 +16,13 @@ Place the executable somewhere on your `PATH`, for example:
 
 - macOS/Linux: `~/bin`, `~/.local/bin`, or `~/opt/go/bin`
 
+Releases carry signed build provenance. To check that a binary was built by this repository's release workflow
+from a tagged commit, run (needs the [GitHub CLI](https://cli.github.com)):
+
+```bash
+gh attestation verify prompto-linux-amd64 --repo po1o/prompto
+```
+
 Verify the install:
 
 ```bash
